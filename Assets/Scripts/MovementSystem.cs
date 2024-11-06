@@ -45,14 +45,13 @@ public class MovementSystem : MonoBehaviour
         if (isMoving)
         {
             // Physics
-            // Ask Mo
             Vector3 direction = chairTracker.forward;
             direction.y = 0f;
             direction.Normalize();
-            //
             lastFixedUpdateDirection = direction;
             direction = drag * speed * direction;
             chairRigidBody.linearVelocity = new( direction.x, chairRigidBody.linearVelocity.y, direction.z);
+            chairRigidBody.rotation = Quaternion.LookRotation(direction);
             Debug.Log(chairRigidBody.linearVelocity);
 
             //Rotation to floor
