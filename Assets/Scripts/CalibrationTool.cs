@@ -1,0 +1,125 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using TMPro;
+using System.IO;
+
+public class CalibrationTool : MonoBehaviour
+{
+    // Debug
+    public TextMeshProUGUI debugText;
+    public bool showDebugText;
+
+    // Text Fields
+    public GameObject reCenterText;
+    public GameObject leanForwardText;
+    public GameObject leanBackwardText;
+
+    // Tracking Origin
+    public Transform trackingOrigin;
+    public Transform centerEye;
+    public Transform chairTracker;
+
+    // Internal Logic
+    int state = 0;
+    OVRDisplay ovrDisplay;
+    FileStream file;
+    TextWriter writer;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        ovrDisplay = OVRManager.display;
+        ovrDisplay.RecenteredPose += OnReCenter;
+        string path = Application.persistentDataPath + "CalibrationData.txt";
+        if (File.Exists(path))
+        {
+            File.Delete(path);
+        }
+        file = File.Create(path);
+        file.Close();
+        writer = new StreamWriter(path);
+
+        // Debug
+        Debug.Log(Application.persistentDataPath);
+        debugText.gameObject.SetActive(showDebugText);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    public void OnPrimaryButtonPressed(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            string data;
+            float value;
+            switch (state)
+            {
+                case 0:
+                    // Re-Center
+                    DoInCallibrationReCenter();
+                    break;
+                case 1:
+                    leanForwardText.SetActive(false);
+                    leanBackwardText.SetActive(true);
+
+                    // Save forward position
+                    value = chairTracker.eulerAngles.x;
+                    if (value < 180f)
+                    {
+                        value += 360f;
+                    }
+                    data = value.ToString();
+                    writer.WriteLine(data);
+
+                    // Debug
+                    debugText.text = chairTracker.eulerAngles.x.ToString();
+                    state = 2;
+                    break;
+                case 2:
+                    // Save backward position
+                    value = chairTracker.eulerAngles.x;
+                    data = value.ToString();
+                    writer.WriteLine(data);
+                    writer.Close();
+
+                    // Debug
+                    debugText.text = chairTracker.eulerAngles.x.ToString();
+
+                    // Load Main Menue
+                    SceneManager.LoadScene(1);
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    void DoInCallibrationReCenter()
+    {
+        ovrDisplay.RecenterPose();
+    }
+
+    void OnReCenter()
+    {
+        if (state == 0)
+        {
+            reCenterText.SetActive(false);
+            leanForwardText.SetActive(true);
+            state = 1;
+        }
+        else
+        {
+            reCenterText.SetActive(true);
+            leanForwardText.SetActive(false);
+            leanBackwardText.SetActive(false);
+            state = 0;
+        }
+        debugText.text = "Recenter";
+        Debug.Log("Recenter");
+    }
+}
