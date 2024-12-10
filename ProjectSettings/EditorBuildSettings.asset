@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Calibration Screen.unity
     guid: 5f1c761f94cf26f42aca0c6922b090a4
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 3d45ef09dc270bb4d997cc9c06051f29
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
