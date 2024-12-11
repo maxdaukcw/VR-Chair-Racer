@@ -38,7 +38,7 @@ public class MovementSystem : MonoBehaviour
         lastFixedUpdateDirection = new (chairTracker.forward.x, 0f, chairTracker.forward.z);
         
         // Get Forward & Backward Positions
-        string path = Application.persistentDataPath + "CalibrationData.txt";
+        string path = Application.persistentDataPath + "/Data/CalibrationData.txt";
         if (File.Exists(path))
         {
             reader = new StreamReader(path);

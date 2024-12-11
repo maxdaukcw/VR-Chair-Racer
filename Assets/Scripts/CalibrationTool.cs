@@ -31,17 +31,25 @@ public class CalibrationTool : MonoBehaviour
     {
         ovrDisplay = OVRManager.display;
         ovrDisplay.RecenteredPose += OnReCenter;
-        string path = Application.persistentDataPath + "CalibrationData.txt";
-        if (File.Exists(path))
+        string directoryPath = Application.persistentDataPath + "/Data/";
+        string filePath = directoryPath + "CalibrationData.txt";
+        if (File.Exists(filePath))
         {
-            File.Delete(path);
+            File.Delete(filePath);
         }
-        file = File.Create(path);
+        else
+        {
+            if (!Directory.Exists(directoryPath))
+            {
+                Directory.CreateDirectory(directoryPath);
+            }
+        }
+        file = File.Create(filePath);
         file.Close();
-        writer = new StreamWriter(path);
+        writer = new StreamWriter(filePath);
 
         // Debug
-        Debug.Log(Application.persistentDataPath);
+        Debug.Log(filePath);
         debugText.gameObject.SetActive(showDebugText);
     }
 
