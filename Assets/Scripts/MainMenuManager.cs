@@ -72,7 +72,7 @@ public class MainMenuManager : MonoBehaviour
             TextMeshProUGUI date = entryPrefab.transform.GetChild(1).GetComponent<TextMeshProUGUI>();
             TextMeshProUGUI time = entryPrefab.transform.GetChild(2).GetComponent<TextMeshProUGUI>();
             (name.text, date.text) = entry.Value;
-            time.text = entry.Key.ToString();
+            time.text = entry.Key.ToString() + "s";
             entryPrefab.transform.SetParent(highscoreContent.transform, false);
         }
     }

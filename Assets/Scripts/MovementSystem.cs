@@ -3,10 +3,12 @@ using System.IO;
 
 public class MovementSystem : MonoBehaviour
 {
-    // Debug
-    float timer;
-    float waitTime= 2f;
+    // Race Logic
+    float timer = 0;
+    public float countdown = 5f;
     bool isMoving = false;
+    bool isOngoingRace = true;
+    bool isCountdownGracePeriod = false;
 
     // Game Objects
     public Transform trackingOrigin;
@@ -17,6 +19,7 @@ public class MovementSystem : MonoBehaviour
 
     // File Management
     TextReader reader;
+    string highscoreDataPath;
 
     // Physics
     float speed = 0f;
@@ -32,16 +35,26 @@ public class MovementSystem : MonoBehaviour
     float rayLength = 0.5f;
     float rotationStep = 0.5f;
 
+    // Round and Checkpoint Logic
+    public Collider[] checkpoints;
+    int checkpointIndex = 0;
+    public int maxRounds = 3;
+    int roundIndex = -1;
+
+    // Higscore Input
+    public RaceUIHandler uIHandler;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         lastFixedUpdateDirection = new (chairTracker.forward.x, 0f, chairTracker.forward.z);
-        
+        string path = Application.persistentDataPath + "/Data/";
+
         // Get Forward & Backward Positions
-        string path = Application.persistentDataPath + "/Data/CalibrationData.txt";
-        if (File.Exists(path))
+        string calibrationPath = path + "CalibrationData.txt";
+        if (File.Exists(calibrationPath))
         {
-            reader = new StreamReader(path);
+            reader = new StreamReader(calibrationPath);
             float fvalue = float.Parse(reader.ReadLine());
             float bvalue = float.Parse(reader.ReadLine());
             reader.Close();
@@ -51,18 +64,40 @@ public class MovementSystem : MonoBehaviour
                 backwardPosition = bvalue;
             }
         }
+
+        // Open HighscoreWriter
+        highscoreDataPath = path + "HighScoreData.txt";
+        if (!File.Exists(highscoreDataPath))
+        {
+            File.Create(highscoreDataPath);
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (timer > waitTime) // temporary debug delay
+        if (!isMoving && isOngoingRace)
         {
-            isMoving = true;
+            countdown -= Time.deltaTime;
+            uIHandler.UpdateCountDown(true, countdown);
+            if (countdown <= 0f)
+            {
+                isMoving = true;
+                isCountdownGracePeriod = true;
+                countdown = 1f;
+            }
         }
         else
         {
-            timer += Time.deltaTime;
+            if (isCountdownGracePeriod)
+            {
+                countdown -= Time.deltaTime;
+                if (countdown <= 0f)
+                {
+                    isCountdownGracePeriod = false;
+                    uIHandler.UpdateCountDown(false);
+                }
+            }
         }
     }
 
@@ -70,6 +105,7 @@ public class MovementSystem : MonoBehaviour
     {
         if (isMoving)
         {
+            timer += Time.fixedDeltaTime;
             // Physics
             // Get speed
             float backRestRotation = chairTracker.eulerAngles.x;
@@ -91,7 +127,6 @@ public class MovementSystem : MonoBehaviour
                 {
                     speed = Mathf.Clamp(speed - speedStep, targetSpeed, speed);
                 }
-                Debug.Log(speed);
             }
 
             // Get direction
@@ -167,5 +202,50 @@ public class MovementSystem : MonoBehaviour
             }
             trackingOrigin.eulerAngles = actualRotationEulerAngles;
         }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        string tag = other.tag;
+        switch (tag)
+        {
+            case "Checkpoint":
+                if (other == checkpoints[checkpointIndex])
+                {
+                    if (checkpointIndex == 0)
+                    {
+                        roundIndex++;
+                        if (roundIndex >= maxRounds)
+                        {
+                            HandleFinishedRace();
+                        }
+                    }
+                    checkpointIndex++;
+                    if (checkpointIndex == checkpoints.Length)
+                    {
+                        checkpointIndex = 0;
+                    }
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void HandleFinishedRace()
+    {
+        isMoving = false;
+        isOngoingRace = false;
+        uIHandler.ActivateHighscoreInput();
+    }
+
+    public void WriteHigscoreEntry(string name)
+    {
+        string[] message = new string[4];
+        message[0] = "_";
+        message[1] = System.DateTime.Today.ToShortDateString();
+        message[2] = timer.ToString();
+        message[3] = name;
+        File.AppendAllLines(highscoreDataPath, message);
     }
 }
