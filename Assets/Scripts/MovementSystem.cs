@@ -137,9 +137,6 @@ public class MovementSystem : MonoBehaviour
             direction = drag * speed * direction;
             chairRigidBody.linearVelocity = new(direction.x, chairRigidBody.linearVelocity.y, direction.z);
 
-            // Rotation in direction of Chair
-            boxCollider.eulerAngles = new(boxCollider.eulerAngles.x, chairTracker.eulerAngles.y, boxCollider.eulerAngles.z);
-
             // Targeting Rotation to floor
             Vector3 targetRotationEulerAngles;
             if (Physics.Raycast(rayOrigin.position, rayOrigin.up, out RaycastHit hit, rayLength))
@@ -202,6 +199,9 @@ public class MovementSystem : MonoBehaviour
             }
             trackingOrigin.eulerAngles = actualRotationEulerAngles;
         }
+
+        // Rotation in direction of Chair
+        boxCollider.eulerAngles = new(boxCollider.eulerAngles.x, chairTracker.eulerAngles.y, boxCollider.eulerAngles.z);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -225,6 +225,10 @@ public class MovementSystem : MonoBehaviour
                     {
                         checkpointIndex = 0;
                     }
+                }
+                else
+                {
+                    uIHandler.ShowWrongDirectionText();
                 }
                 break;
             default:

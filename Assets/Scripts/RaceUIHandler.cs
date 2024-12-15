@@ -11,6 +11,9 @@ public class RaceUIHandler : MonoBehaviour
     public GameObject highscoreKeyboard;
     public GameObject highscoreInputUI;
     public Text nameField;
+    public GameObject wrongDirectionText;
+    float wrongDirectionTimer;
+    bool showWrongDirection;
 
     public GameObject raycast;
 
@@ -27,7 +30,15 @@ public class RaceUIHandler : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (showWrongDirection)
+        {
+            wrongDirectionTimer -= Time.deltaTime;
+            if (wrongDirectionTimer <= 0f)
+            {
+                showWrongDirection = false;
+                wrongDirectionText.SetActive(false);
+            }
+        }
     }
 
     public void UpdateCountDown(bool showCountdown, float time = 3f, float maxTimer = 3f)
@@ -78,5 +89,12 @@ public class RaceUIHandler : MonoBehaviour
             player.WriteHigscoreEntry(nameField.text);
         }
         SceneManager.LoadScene(1);
+    }
+
+    public void ShowWrongDirectionText()
+    {
+        wrongDirectionText.SetActive(true);
+        wrongDirectionTimer = 2f;
+        showWrongDirection = true;
     }
 }
