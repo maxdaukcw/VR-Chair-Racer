@@ -43,6 +43,10 @@ public class MainMenuManager : MonoBehaviour
 
     }
 
+    public void OnReCenterButtonPressed()
+    {
+        SceneManager.LoadScene(0);
+    }
     public void OnHighscoreButtonPressed()
     {
         mainMenuView.SetActive(false);
