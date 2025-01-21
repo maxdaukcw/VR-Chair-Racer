@@ -1,0 +1,10 @@
+# ninja log v5
+162	3512	7563159529837153	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	5fcd8ae8ebdd0cd7
+197	3523	7563159529968095	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	d124a84cd6f550d3
+1	3545	7563159530343559	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	e4f1c90fead215a
+308	3597	7563159530528687	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	4bb61720bdbd08bd
+342	3750	7563159532492811	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	696a2f12d9328ad5
+116	3796	7563159533026674	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	bfdabf420767c0ce
+276	4218	7563159537258468	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	5cbd367e0ef3ea9a
+84	4460	7563159539631461	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	26b8ae547dcdd0dd
+4460	4823	7563159543282178	C:/Users/maxda/Documents/UNI/Bachelor/VR Chair Racer/VR Chair Racer/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/263h5y6l/obj/arm64-v8a/libgame.so	64c6ec391473576e

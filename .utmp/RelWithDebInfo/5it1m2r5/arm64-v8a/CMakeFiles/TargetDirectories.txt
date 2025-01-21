@@ -1,0 +1,5 @@
+C:/Users/maxda/Documents/UNI/Bachelor/VR-Chair-Racer/VR Chair Racer/.utmp/RelWithDebInfo/5it1m2r5/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Users/maxda/Documents/UNI/Bachelor/VR-Chair-Racer/VR Chair Racer/.utmp/RelWithDebInfo/5it1m2r5/arm64-v8a/CMakeFiles/rebuild_cache.dir
+C:/Users/maxda/Documents/UNI/Bachelor/VR-Chair-Racer/VR Chair Racer/.utmp/RelWithDebInfo/5it1m2r5/arm64-v8a/GameActivity/CMakeFiles/game.dir
+C:/Users/maxda/Documents/UNI/Bachelor/VR-Chair-Racer/VR Chair Racer/.utmp/RelWithDebInfo/5it1m2r5/arm64-v8a/GameActivity/CMakeFiles/edit_cache.dir
+C:/Users/maxda/Documents/UNI/Bachelor/VR-Chair-Racer/VR Chair Racer/.utmp/RelWithDebInfo/5it1m2r5/arm64-v8a/GameActivity/CMakeFiles/rebuild_cache.dir
