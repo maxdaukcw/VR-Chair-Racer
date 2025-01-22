@@ -5,21 +5,21 @@ using UnityEngine.UI;
 
 public class RaceUIHandler : MonoBehaviour
 {
-    
     // UI Elements
     public TextMeshProUGUI countdownText;
     public GameObject highscoreKeyboard;
     public GameObject highscoreInputUI;
-    public Text nameField;
+    public TextMeshProUGUI nameField;
     public GameObject wrongDirectionText;
     float wrongDirectionTimer;
     bool showWrongDirection;
+    bool suppressWrongDirection = false;
 
     public GameObject raycast;
+    public VRUI vrui;
 
     // Logic
     public MovementSystem player;
-    bool hasEnteredName;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -65,26 +65,20 @@ public class RaceUIHandler : MonoBehaviour
 
     public void ActivateHighscoreInput()
     {
+        suppressWrongDirection = true;
         highscoreInputUI.SetActive(true);
         raycast.SetActive(true);
         ShowKeyboard(true);
+        vrui.adjustMargin = 60f;
     }
 
     public void ShowKeyboard(bool state)
     {
         highscoreKeyboard.SetActive(state);
     }
-    public void OnNameEntered()
-    {
-        if (nameField.text != "")
-        {
-            hasEnteredName = true;
-        }
-        ShowKeyboard(false);
-    }
     public void OnHigscoreAccept(bool valid)
     {
-        if (hasEnteredName && valid)
+        if (valid && nameField.text != "")
         {
             player.WriteHigscoreEntry(nameField.text);
         }
@@ -93,8 +87,8 @@ public class RaceUIHandler : MonoBehaviour
 
     public void ShowWrongDirectionText()
     {
-        wrongDirectionText.SetActive(true);
+        wrongDirectionText.SetActive(!suppressWrongDirection);
         wrongDirectionTimer = 2f;
-        showWrongDirection = true;
+        showWrongDirection = !suppressWrongDirection;
     }
 }
