@@ -41,6 +41,11 @@ public class MovementSystem : MonoBehaviour
     public int maxRounds = 3;
     int roundIndex = -1;
 
+    // ReSpawn Logic
+    public Transform startPosition;
+    bool isRespawning = false;
+    float respawnTimer = 1f;
+
     // Higscore Input
     public RaceUIHandler uIHandler;
 
@@ -103,6 +108,30 @@ public class MovementSystem : MonoBehaviour
 
     private void FixedUpdate()
     {
+        // Respawn Logic
+        if (boxCollider.position.y < -5f)
+        {
+            uIHandler.HandleReSpawnVisuals();
+            isRespawning = true;
+            speed = 0f;
+            Transform lastCheckPoint = FindLastCheckpointPosition();
+            trackingOrigin.position = lastCheckPoint.position;
+            trackingOrigin.rotation = lastCheckPoint.rotation;
+        }
+        if (isRespawning)
+        {
+            respawnTimer -= Time.fixedDeltaTime;
+            if (respawnTimer <= 0)
+            {
+                isRespawning = false;
+                respawnTimer = 1f;
+            }
+            else
+            {
+                return;
+            }
+        }
+        // Regular Movement Logic
         if (isMoving)
         {
             timer += Time.fixedDeltaTime;
@@ -241,6 +270,25 @@ public class MovementSystem : MonoBehaviour
         isMoving = false;
         isOngoingRace = false;
         uIHandler.ActivateHighscoreInput();
+    }
+
+    private Transform FindLastCheckpointPosition()
+    {
+        if (roundIndex >= 0)
+        {
+            if (checkpointIndex == 0)
+            {
+                return checkpoints[^1].transform;
+            }
+            else
+            {
+                return checkpoints[checkpointIndex - 1].transform;
+            }
+        }
+        else
+        {
+            return startPosition;
+        }
     }
 
     public void WriteHigscoreEntry(string name)

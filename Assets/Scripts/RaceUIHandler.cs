@@ -18,6 +18,14 @@ public class RaceUIHandler : MonoBehaviour
     public GameObject raycast;
     public VRUI vrui;
 
+    // Black Screen Logic
+    public Camera blackScreen;
+    public Camera centerEye;
+    public Camera rightEye;
+    public Camera leftEye;
+    bool isBlackScreen = false;
+    float blackScreenTimer = 1f;
+
     // Logic
     public MovementSystem player;
     
@@ -37,6 +45,20 @@ public class RaceUIHandler : MonoBehaviour
             {
                 showWrongDirection = false;
                 wrongDirectionText.SetActive(false);
+            }
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (isBlackScreen)
+        {
+            blackScreenTimer -= Time.fixedDeltaTime;
+            if (blackScreenTimer <= 0f)
+            {
+                isBlackScreen = false;
+                blackScreenTimer = 1f;
+                ActivateBlackScreen(false);
             }
         }
     }
@@ -90,5 +112,19 @@ public class RaceUIHandler : MonoBehaviour
         wrongDirectionText.SetActive(!suppressWrongDirection);
         wrongDirectionTimer = 2f;
         showWrongDirection = !suppressWrongDirection;
+    }
+
+    public void HandleReSpawnVisuals()
+    {
+        isBlackScreen = true;
+        ActivateBlackScreen();
+    }
+
+    void ActivateBlackScreen(bool state = true)
+    {
+        centerEye.gameObject.SetActive(!state);
+        leftEye.gameObject.SetActive(!state);
+        rightEye.gameObject.SetActive(!state);
+        blackScreen.gameObject.SetActive(state);
     }
 }
