@@ -6062,7 +6062,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 5817f7c0-f2a5-45f9-a5ca-64264e0166e8
-  instanceId: 391178ae-6c8f-4cae-9177-62e9a3fb3ca2
+  instanceId: d6e54e84-1121-4d2a-8f99-aa46b5eb3127
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -6879,7 +6879,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 0393ca30-f2a9-4865-a40f-f9a68d01c3a9
-  instanceId: 8277ed22-4253-4cb7-a2fb-dd9b6c75e765
+  instanceId: f4bf8d20-524a-41ef-871e-7e2d58f4e2b6
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -7045,6 +7045,144 @@ MonoBehaviour:
   _updateAfter: {fileID: 7392191773453168807}
   _iModifyDataFromSourceMono: {fileID: 7392191773453168807}
   _applyModifier: 0
+--- !u!1 &3552293403901879983
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5251394825682020828}
+  - component: {fileID: 812511230954683633}
+  - component: {fileID: 3216209558932430540}
+  m_Layer: 10
+  m_Name: RoundCounter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &5251394825682020828
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3552293403901879983}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7549733090907573547}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0.002533, y: -0.0024719}
+  m_SizeDelta: {x: 1477, y: 747.51}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &812511230954683633
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3552293403901879983}
+  m_CullTransparentMesh: 1
+--- !u!114 &3216209558932430540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3552293403901879983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 'Round
+
+    x/y'
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 150
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 18
+  m_fontSizeMax: 150
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &3553755886509523158
 GameObject:
   m_ObjectHideFlags: 0
@@ -7100,7 +7238,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: e47682b9-c270-40b1-b16d-90b627a5ce1b
-  instanceId: 4af636a3-3aa8-492c-9261-115d05c618cd
+  instanceId: c04beebc-698f-40e2-9765-b0a739c36670
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -7971,7 +8109,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 81f55626-5fad-45e9-a1df-184f330da7ba
-  instanceId: 82d63e32-bc58-4713-bde4-b05cdd7204bb
+  instanceId: 0912cd4d-3705-46a8-8bad-5bd9352c9074
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -12766,7 +12904,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: bc3f7b21-a55c-4cf7-b9c6-78d4341573a4
-  instanceId: 5e924237-c973-4ce2-bc6e-3eb22bc14dd9
+  instanceId: d3011a16-3718-40ce-a530-638ccf84c4b8
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -13030,7 +13168,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 8b26b298-7bf4-490e-b245-a039c0184303
-  instanceId: 2fb98f11-4900-47c8-890c-17a43de10e2c
+  instanceId: 2cc08d89-0773-4a4f-a032-a71013351a77
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -13597,7 +13735,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 8b26b298-7bf4-490e-b245-a039c0184303
-  instanceId: 89225004-193e-4596-ba51-28069472f825
+  instanceId: 57bb1668-7ffe-45b5-8d4f-a16355c88b4b
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -14952,7 +15090,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 5817f7c0-f2a5-45f9-a5ca-64264e0166e8
-  instanceId: a7ee9cce-00aa-452d-8887-1ea41ae98db3
+  instanceId: aa08eb56-389d-4fb5-b2cb-d24bcdc10b3a
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -15632,6 +15770,8 @@ MonoBehaviour:
   highscoreInputUI: {fileID: 7988064943384282027}
   nameField: {fileID: 2307764206517213177}
   wrongDirectionText: {fileID: 6697089355815065515}
+  roundCounter: {fileID: 3552293403901879983}
+  roundCounterText: {fileID: 3216209558932430540}
   raycast: {fileID: 4609424434375217153}
   vrui: {fileID: 257005443502649170}
   blackScreen: {fileID: 5320553583309135775}
@@ -16079,6 +16219,7 @@ RectTransform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5800308315420653286}
+  - {fileID: 5251394825682020828}
   - {fileID: 5867287659660972897}
   - {fileID: 4939310490289737917}
   - {fileID: 3097883064783297402}
@@ -16735,7 +16876,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: bc3f7b21-a55c-4cf7-b9c6-78d4341573a4
-  instanceId: 6bf2b31c-130a-4bd9-8b04-cef323874c72
+  instanceId: abe46c80-4f69-44d1-9cab-bb1e843ec213
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 

@@ -11,9 +11,12 @@ public class RaceUIHandler : MonoBehaviour
     public GameObject highscoreInputUI;
     public TextMeshProUGUI nameField;
     public GameObject wrongDirectionText;
+    public GameObject roundCounter;
+    public TextMeshProUGUI roundCounterText;
     float wrongDirectionTimer;
     bool showWrongDirection;
     bool suppressWrongDirection = false;
+    float roundCounterTimer = 0f;
 
     public GameObject raycast;
     public VRUI vrui;
@@ -47,6 +50,14 @@ public class RaceUIHandler : MonoBehaviour
                 wrongDirectionText.SetActive(false);
             }
         }
+        if (roundCounterTimer > 0f)
+        {
+            roundCounterTimer -= Time.deltaTime;
+            if (roundCounterTimer <= 0f)
+            {
+                roundCounter.SetActive(false);
+            }
+        }
     }
 
     private void FixedUpdate()
@@ -57,6 +68,7 @@ public class RaceUIHandler : MonoBehaviour
             if (blackScreenTimer <= 0f)
             {
                 isBlackScreen = false;
+                suppressWrongDirection = false;
                 blackScreenTimer = 1f;
                 ActivateBlackScreen(false);
             }
@@ -117,9 +129,16 @@ public class RaceUIHandler : MonoBehaviour
     public void HandleReSpawnVisuals()
     {
         isBlackScreen = true;
+        suppressWrongDirection = true;
         ActivateBlackScreen();
     }
 
+    public void ShowRoundCounter(int round, int maxRounds)
+    {
+        roundCounterTimer = 2f;
+        roundCounterText.text = "Round\n"+ round + "/" + maxRounds;
+        roundCounter.SetActive(true);
+    }
     void ActivateBlackScreen(bool state = true)
     {
         centerEye.gameObject.SetActive(!state);

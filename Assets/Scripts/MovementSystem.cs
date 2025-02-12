@@ -32,8 +32,8 @@ public class MovementSystem : MonoBehaviour
     public float backwardPosition = 350f;
 
     // Rotation
-    float rayLength = 0.2f;
-    float rotationStep = 0.5f;
+    float rayLength = 0.5f;
+    float rotationStep = 0.25f;
 
     // Round and Checkpoint Logic
     public Collider[] checkpoints;
@@ -251,6 +251,10 @@ public class MovementSystem : MonoBehaviour
                         {
                             HandleFinishedRace();
                         }
+                        else
+                        {
+                            uIHandler.ShowRoundCounter(roundIndex + 1, maxRounds);
+                        }
                     }
                     checkpointIndex++;
                     if (checkpointIndex == checkpoints.Length)
@@ -281,11 +285,11 @@ public class MovementSystem : MonoBehaviour
         {
             if (checkpointIndex == 0)
             {
-                return checkpoints[^1].transform;
+                return checkpoints[^1].transform.GetChild(0).transform;
             }
             else
             {
-                return checkpoints[checkpointIndex - 1].transform;
+                return checkpoints[checkpointIndex - 1].transform.GetChild(0).transform;
             }
         }
         else
