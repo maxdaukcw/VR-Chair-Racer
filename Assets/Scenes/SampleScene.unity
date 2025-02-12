@@ -1096,6 +1096,14 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 3021387904997981227, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: maxSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3021387904997981227, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: minSpeed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3021387904997981227, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
       propertyPath: 'checkpoints.Array.data[0]'
       value: 
       objectReference: {fileID: 895748873}

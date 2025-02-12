@@ -32,7 +32,7 @@ public class MovementSystem : MonoBehaviour
     public float backwardPosition = 350f;
 
     // Rotation
-    float rayLength = 0.5f;
+    float rayLength = 0.2f;
     float rotationStep = 0.5f;
 
     // Round and Checkpoint Logic
@@ -128,6 +128,7 @@ public class MovementSystem : MonoBehaviour
             }
             else
             {
+                timer += Time.fixedDeltaTime;
                 return;
             }
         }
@@ -164,13 +165,15 @@ public class MovementSystem : MonoBehaviour
             direction.Normalize();
             lastFixedUpdateDirection = direction;
             direction = drag * speed * direction;
+
+            // Move
             chairRigidBody.linearVelocity = new(direction.x, chairRigidBody.linearVelocity.y, direction.z);
 
             // Targeting Rotation to floor
             Vector3 targetRotationEulerAngles;
             if (Physics.Raycast(rayOrigin.position, rayOrigin.up, out RaycastHit hit, rayLength))
             {
-                targetRotationEulerAngles = new(hit.transform.eulerAngles.x, 0f, hit.transform.eulerAngles.z);
+                targetRotationEulerAngles = Quaternion.FromToRotation(Vector3.up, hit.normal).eulerAngles;
             }
             else
             {
@@ -230,7 +233,7 @@ public class MovementSystem : MonoBehaviour
         }
 
         // Rotation in direction of Chair
-        boxCollider.eulerAngles = new(boxCollider.eulerAngles.x, chairTracker.eulerAngles.y, boxCollider.eulerAngles.z);
+        //boxCollider.eulerAngles = new(boxCollider.eulerAngles.x, chairTracker.eulerAngles.y, boxCollider.eulerAngles.z);
     }
 
     private void OnTriggerEnter(Collider other)
