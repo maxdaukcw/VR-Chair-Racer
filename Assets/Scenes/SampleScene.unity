@@ -1039,8 +1039,12 @@ PrefabInstance:
       value: Checkpoint
       objectReference: {fileID: 0}
     - target: {fileID: 6923305947127635714, guid: ff151bd477b257842bd68a96712a60ed, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3.4684
+      objectReference: {fileID: 0}
+    - target: {fileID: 6923305947127635714, guid: ff151bd477b257842bd68a96712a60ed, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.482
       objectReference: {fileID: 0}
     - target: {fileID: 6923305947127635714, guid: ff151bd477b257842bd68a96712a60ed, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1153,6 +1157,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5486000686207597775, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7297165068190556595, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: isNotSample
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

@@ -80,4 +80,9 @@ public class MainMenuManager : MonoBehaviour
             entryPrefab.transform.SetParent(highscoreContent.transform, false);
         }
     }
+
+    public void OnSampleButtonPressed()
+    {
+        SceneManager.LoadScene(3);
+    }
 }

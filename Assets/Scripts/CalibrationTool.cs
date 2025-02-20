@@ -20,6 +20,9 @@ public class CalibrationTool : MonoBehaviour
     public Transform centerEye;
     public Transform chairTracker;
 
+    // Re-Center Tool
+    public ReCenterTool reCenterTool;
+
     // Internal Logic
     int state = 0;
     OVRDisplay ovrDisplay;
@@ -69,7 +72,7 @@ public class CalibrationTool : MonoBehaviour
             {
                 case 0:
                     // Re-Center
-                    DoInCallibrationReCenter();
+                    DoDebugReCenter();
                     break;
                 case 1:
                     leanForwardText.SetActive(false);
@@ -85,7 +88,8 @@ public class CalibrationTool : MonoBehaviour
                     writer.WriteLine(data);
 
                     // Debug
-                    debugText.text = chairTracker.eulerAngles.x.ToString();
+                    debugText.text = data;
+
                     state = 2;
                     break;
                 case 2:
@@ -96,20 +100,24 @@ public class CalibrationTool : MonoBehaviour
                     writer.Close();
 
                     // Debug
-                    debugText.text = chairTracker.eulerAngles.x.ToString();
+                    debugText.text = data;
 
                     // Load Main Menue
                     SceneManager.LoadScene(1);
                     break;
                 default:
+                    state = 0;
                     break;
             }
         }
     }
 
-    void DoInCallibrationReCenter()
+    void DoDebugReCenter()
     {
-        ovrDisplay.RecenterPose();
+        if (showDebugText)
+        {
+            ovrDisplay.RecenterPose();
+        }
     }
 
     void OnReCenter()
@@ -119,6 +127,7 @@ public class CalibrationTool : MonoBehaviour
             reCenterText.SetActive(false);
             leanForwardText.SetActive(true);
             state = 1;
+            reCenterTool.Rotate(new(0, 0, 0));
         }
         else
         {

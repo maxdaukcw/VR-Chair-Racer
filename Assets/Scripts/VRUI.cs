@@ -19,8 +19,9 @@ public class VRUI : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float headRotation = centerEye.transform.rotation.eulerAngles.y;
-        float canvasRotation = transform.rotation.eulerAngles.y;
+        float headRotation = centerEye.transform.localEulerAngles.y;
+        float canvasRotation = transform.localEulerAngles.y;
+        Debug.Log(headRotation);
         if (headRotation - canvasRotation > 180)
         {
             canvasRotation += 360;
@@ -55,5 +56,9 @@ public class VRUI : MonoBehaviour
             }
             transform.SetLocalPositionAndRotation(new(0, 0, 0), Quaternion.Euler(0, canvasRotation, 0));
         }
+    }
+    public void UpdateUIRotationImmediately()
+    {
+        transform.SetLocalPositionAndRotation(new(0, 0, 0), Quaternion.Euler(0, centerEye.transform.localEulerAngles.y, 0));
     }
 }

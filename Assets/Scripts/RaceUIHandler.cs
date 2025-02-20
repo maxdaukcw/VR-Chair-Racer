@@ -31,6 +31,7 @@ public class RaceUIHandler : MonoBehaviour
 
     // Logic
     public MovementSystem player;
+    public bool isNotSample = true;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -112,7 +113,7 @@ public class RaceUIHandler : MonoBehaviour
     }
     public void OnHigscoreAccept(bool valid)
     {
-        if (valid && nameField.text != "")
+        if (isNotSample && valid && nameField.text != "")
         {
             player.WriteHigscoreEntry(nameField.text);
         }

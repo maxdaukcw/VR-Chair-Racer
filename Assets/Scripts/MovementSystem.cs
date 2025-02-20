@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.IO;
+using System.Collections.Generic;
 
 public class MovementSystem : MonoBehaviour
 {
@@ -15,7 +16,7 @@ public class MovementSystem : MonoBehaviour
     public Transform chairTracker;
     public Rigidbody chairRigidBody;
     public Transform boxCollider;
-    public Transform rayOrigin;
+    public Transform[] rayOrigins;
 
     // File Management
     TextReader reader;
@@ -43,6 +44,7 @@ public class MovementSystem : MonoBehaviour
 
     // ReSpawn Logic
     public Transform startPosition;
+    public ReCenterTool reCenterTool;
     bool isRespawning = false;
     float respawnTimer = 1f;
 
@@ -116,7 +118,7 @@ public class MovementSystem : MonoBehaviour
             speed = 0f;
             Transform lastCheckPoint = FindLastCheckpointPosition();
             trackingOrigin.position = lastCheckPoint.position;
-            trackingOrigin.rotation = lastCheckPoint.rotation;
+            reCenterTool.Rotate(lastCheckPoint.eulerAngles);
         }
         if (isRespawning)
         {
@@ -169,18 +171,10 @@ public class MovementSystem : MonoBehaviour
             // Move
             chairRigidBody.linearVelocity = new(direction.x, chairRigidBody.linearVelocity.y, direction.z);
 
-            // Targeting Rotation to floor
-            Vector3 targetRotationEulerAngles;
-            if (Physics.Raycast(rayOrigin.position, rayOrigin.up, out RaycastHit hit, rayLength))
-            {
-                targetRotationEulerAngles = Quaternion.FromToRotation(Vector3.up, hit.normal).eulerAngles;
-            }
-            else
-            {
-                targetRotationEulerAngles = new(0f, 0f, 0f);
-            }
-
-            // Rotation Step to targetRotation
+            // Targeting rotation to floor
+            Vector3 targetRotationEulerAngles = FindTargetRotation();
+            
+            // Rotation step to targetRotation
             Vector3 actualRotationEulerAngles = trackingOrigin.eulerAngles;
             if (targetRotationEulerAngles != actualRotationEulerAngles)
             {
@@ -296,6 +290,33 @@ public class MovementSystem : MonoBehaviour
         {
             return startPosition;
         }
+    }
+
+    private Vector3 FindTargetRotation()
+    {
+        List<Vector3> normals = new List<Vector3>();
+        foreach (Transform rayOrigin in rayOrigins)
+        {
+            if (Physics.Raycast(rayOrigin.position, rayOrigin.up, out RaycastHit hit, rayLength))
+            {
+                normals.Add(hit.normal);
+            }
+            else
+            {
+                normals.Add(Vector3.up);
+            }
+        }
+        float normalSumX = 0;
+        float normalSumY = 0;
+        float normalSumZ = 0;
+        foreach (Vector3 normal in normals)
+        {
+            normalSumX += normal.x;
+            normalSumY += normal.y;
+            normalSumZ += normal.z;
+        }
+        Vector3 averageNormal = new Vector3(normalSumX / normals.Count, normalSumY / normals.Count, normalSumZ / normals.Count);
+        return Quaternion.FromToRotation(Vector3.up, averageNormal).eulerAngles;
     }
 
     public void WriteHigscoreEntry(string name)
