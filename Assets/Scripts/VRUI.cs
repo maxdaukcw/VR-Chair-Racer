@@ -21,7 +21,6 @@ public class VRUI : MonoBehaviour
     {
         float headRotation = centerEye.transform.localEulerAngles.y;
         float canvasRotation = transform.localEulerAngles.y;
-        Debug.Log(headRotation);
         if (headRotation - canvasRotation > 180)
         {
             canvasRotation += 360;

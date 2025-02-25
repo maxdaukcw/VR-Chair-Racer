@@ -5773,9 +5773,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2307306974617101047}
-  - component: {fileID: 3477779177011488992}
+  - component: {fileID: 3293587194621049649}
   m_Layer: 10
-  m_Name: RotationContainer
+  m_Name: CapsuleCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5801,8 +5801,8 @@ Transform:
   - {fileID: 5430675472882215169}
   m_Father: {fileID: 3215966112377335036}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &3477779177011488992
-BoxCollider:
+--- !u!136 &3293587194621049649
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -5818,9 +5818,11 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1
+  m_Direction: 1
   m_Center: {x: 0, y: 0.5, z: 0}
 --- !u!1 &2392231566837169700
 GameObject:
@@ -6129,7 +6131,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 5817f7c0-f2a5-45f9-a5ca-64264e0166e8
-  instanceId: ed8c3537-12cd-4f6f-896d-6927f5509df3
+  instanceId: 537e56d6-7a77-4582-aaa0-b3d4741aef11
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -6946,7 +6948,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 0393ca30-f2a9-4865-a40f-f9a68d01c3a9
-  instanceId: 7bc4d668-0902-4098-8af3-42bc14fd7a37
+  instanceId: bebcbfae-7736-4f3e-9bae-76523fdb1f67
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -7265,8 +7267,6 @@ GameObject:
   - component: {fileID: 2788152354257897716}
   - component: {fileID: 5375527247496824375}
   - component: {fileID: 3021387904997981227}
-  - component: {fileID: 1375825237534560401}
-  - component: {fileID: 6312886169177765967}
   m_Layer: 10
   m_Name: '[BuildingBlock] Camera Rig'
   m_TagString: Untagged
@@ -7306,7 +7306,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: e47682b9-c270-40b1-b16d-90b627a5ce1b
-  instanceId: 6800c89e-e7f2-44d9-8f5d-e6a2d1afa10c
+  instanceId: 9eb33ed9-a90c-4979-8eab-8962f5f4687f
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -7459,10 +7459,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   countdown: 5
-  trackingOrigin: {fileID: 3215966112377335036}
+  trackingOrigin: {fileID: 5093815604397477870}
   chairTracker: {fileID: 3982025733772784708}
   chairRigidBody: {fileID: 5375527247496824375}
-  boxCollider: {fileID: 2307306974617101047}
+  capsuleCollider: {fileID: 2307306974617101047}
   rayOrigins:
   - {fileID: 5366042779176034557}
   - {fileID: 116059942904023251}
@@ -7482,50 +7482,6 @@ MonoBehaviour:
   startPosition: {fileID: 3424972291611748453}
   reCenterTool: {fileID: 4250004420324030289}
   uIHandler: {fileID: 7297165068190556595}
---- !u!65 &1375825237534560401
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3553755886509523158}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0.5, z: 0}
---- !u!136 &6312886169177765967
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3553755886509523158}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 1
-  m_Direction: 1
-  m_Center: {x: 0, y: 0.5, z: 0}
 --- !u!1 &3562750977727223531
 GameObject:
   m_ObjectHideFlags: 0
@@ -8206,7 +8162,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 81f55626-5fad-45e9-a1df-184f330da7ba
-  instanceId: 1de74dd5-11fd-4a4e-9851-1b176e65c18d
+  instanceId: fa19c75c-2f0d-4573-81c7-e94425f6f3f8
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -10187,7 +10143,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5265408252294391455}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -12445,7 +12401,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6489386331704380482}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -12768,7 +12724,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6666141417782835774}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -13063,7 +13019,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: bc3f7b21-a55c-4cf7-b9c6-78d4341573a4
-  instanceId: a9c57c76-b244-4e25-8bbd-73d663eb49b9
+  instanceId: 7c0161d1-6cea-466b-8733-de12e15415d2
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -13327,7 +13283,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 8b26b298-7bf4-490e-b245-a039c0184303
-  instanceId: b35ad830-c95a-4334-a620-2b0f77f714b9
+  instanceId: 3647f0d9-6cb9-478f-b821-c787591932ea
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -13894,7 +13850,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 8b26b298-7bf4-490e-b245-a039c0184303
-  instanceId: db274e44-0bb3-49ae-a1ac-22f1c3465b91
+  instanceId: 42d7ae1b-5498-4a2e-be09-6a978e8f74ef
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -15249,7 +15205,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 5817f7c0-f2a5-45f9-a5ca-64264e0166e8
-  instanceId: b35873e4-974a-4a65-a763-28bf6e71d98c
+  instanceId: 9f20aa4e-d48b-43c6-9c34-fdd38209cd84
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -17036,7 +16992,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: bc3f7b21-a55c-4cf7-b9c6-78d4341573a4
-  instanceId: 15aaa266-03e9-47fa-a8c3-f9657cfd47e5
+  instanceId: 5be9211d-11c8-471e-afbf-5d63f1a18cf8
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 

@@ -15,7 +15,7 @@ public class MovementSystem : MonoBehaviour
     public Transform trackingOrigin;
     public Transform chairTracker;
     public Rigidbody chairRigidBody;
-    public Transform boxCollider;
+    public Transform capsuleCollider;
     public Transform[] rayOrigins;
 
     // File Management
@@ -34,7 +34,8 @@ public class MovementSystem : MonoBehaviour
 
     // Rotation
     float rayLength = 0.5f;
-    float rotationStep = 0.25f;
+    float rotationStep = 0.125f;
+    float rotationStepY = 0.005f;
 
     // Round and Checkpoint Logic
     public Collider[] checkpoints;
@@ -54,7 +55,7 @@ public class MovementSystem : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        lastFixedUpdateDirection = new (chairTracker.forward.x, 0f, chairTracker.forward.z);
+        //lastFixedUpdateDirection = new (chairTracker.forward.x, 0f, chairTracker.forward.z);
         string path = Application.persistentDataPath + "/Data/";
 
         // Get Forward & Backward Positions
@@ -111,13 +112,13 @@ public class MovementSystem : MonoBehaviour
     private void FixedUpdate()
     {
         // Respawn Logic
-        if (boxCollider.position.y < -5f)
+        if (capsuleCollider.position.y < -5f)
         {
             uIHandler.HandleReSpawnVisuals();
             isRespawning = true;
             speed = 0f;
             Transform lastCheckPoint = FindLastCheckpointPosition();
-            trackingOrigin.position = lastCheckPoint.position;
+            this.transform.position = lastCheckPoint.position;
             reCenterTool.Rotate(lastCheckPoint.eulerAngles);
         }
         if (isRespawning)
@@ -140,7 +141,7 @@ public class MovementSystem : MonoBehaviour
             timer += Time.fixedDeltaTime;
             // Physics
             // Get speed
-            float backRestRotation = chairTracker.eulerAngles.x;
+            float backRestRotation = chairTracker.eulerAngles.x - trackingOrigin.eulerAngles.x;
             if (backRestRotation < 180f)
             {
                 backRestRotation += 360f;
@@ -165,16 +166,22 @@ public class MovementSystem : MonoBehaviour
             Vector3 direction = chairTracker.forward;
             direction.y = 0f;
             direction.Normalize();
-            lastFixedUpdateDirection = direction;
-            direction = drag * speed * direction;
+            //lastFixedUpdateDirection = direction;
+            Vector3 movement = drag * speed * direction;
 
             // Move
-            chairRigidBody.linearVelocity = new(direction.x, chairRigidBody.linearVelocity.y, direction.z);
+            chairRigidBody.linearVelocity = new(movement.x, chairRigidBody.linearVelocity.y, movement.z);
 
-            // Targeting rotation to floor
-            Vector3 targetRotationEulerAngles = FindTargetRotation();
-            
-            // Rotation step to targetRotation
+            // Finding normal to floor
+            Vector3 averageNormal = FindAverageNormal();
+            Quaternion targetRotation;
+            Quaternion helperRotation = new Quaternion();
+            helperRotation.eulerAngles = new(-90f, 180f, 0f);
+
+            // Rotation step for tracking space
+            targetRotation = Quaternion.LookRotation(averageNormal, Vector3.forward);
+            targetRotation = targetRotation * helperRotation;
+            Vector3 targetRotationEulerAngles = targetRotation.eulerAngles;
             Vector3 actualRotationEulerAngles = trackingOrigin.eulerAngles;
             if (targetRotationEulerAngles != actualRotationEulerAngles)
             {
@@ -189,6 +196,19 @@ public class MovementSystem : MonoBehaviour
                         actualRotationEulerAngles.x -= 360f;
                     }
                 }
+
+                /*if (targetRotationEulerAngles.y > 180f && actualRotationEulerAngles.y < 180f)
+                {
+                    actualRotationEulerAngles.y += 360f;
+                }
+                else
+                {
+                    if (targetRotationEulerAngles.y < 180f && actualRotationEulerAngles.y > 180f)
+                    {
+                        actualRotationEulerAngles.y -= 360f;
+                    }
+                }*/
+
                 if (targetRotationEulerAngles.z > 180f && actualRotationEulerAngles.z < 180f)
                 {
                     actualRotationEulerAngles.z += 360f;
@@ -200,6 +220,7 @@ public class MovementSystem : MonoBehaviour
                         actualRotationEulerAngles.z -= 360f;
                     }
                 }
+
                 if (targetRotationEulerAngles.x < actualRotationEulerAngles.x)
                 {
                     actualRotationEulerAngles.x = Mathf.Clamp(actualRotationEulerAngles.x - rotationStep, targetRotationEulerAngles.x, actualRotationEulerAngles.x);
@@ -211,6 +232,19 @@ public class MovementSystem : MonoBehaviour
                         actualRotationEulerAngles.x = Mathf.Clamp(actualRotationEulerAngles.x + rotationStep, actualRotationEulerAngles.x, targetRotationEulerAngles.x);
                     }
                 }
+
+                /*if (targetRotationEulerAngles.y < actualRotationEulerAngles.y)
+                {
+                    actualRotationEulerAngles.y = Mathf.Clamp(actualRotationEulerAngles.y - rotationStepY, targetRotationEulerAngles.y, actualRotationEulerAngles.y);
+                }
+                else
+                {
+                    if (targetRotationEulerAngles.y > actualRotationEulerAngles.y)
+                    {
+                        actualRotationEulerAngles.y = Mathf.Clamp(actualRotationEulerAngles.y + rotationStepY, actualRotationEulerAngles.y, targetRotationEulerAngles.y);
+                    }
+                }*/
+
                 if (targetRotationEulerAngles.z < actualRotationEulerAngles.z)
                 {
                     actualRotationEulerAngles.z = Mathf.Clamp(actualRotationEulerAngles.z - rotationStep, targetRotationEulerAngles.z, actualRotationEulerAngles.z);
@@ -223,11 +257,14 @@ public class MovementSystem : MonoBehaviour
                     }
                 }
             }
-            trackingOrigin.eulerAngles = actualRotationEulerAngles;
-        }
+            // TODO: implement proper rotation via ReCenterTool
+            this.transform.eulerAngles = actualRotationEulerAngles;
 
-        // Rotation in direction of Chair
-        //boxCollider.eulerAngles = new(boxCollider.eulerAngles.x, chairTracker.eulerAngles.y, boxCollider.eulerAngles.z);
+            // Rotating capsule collider to floor
+            targetRotation = Quaternion.LookRotation(averageNormal, direction);
+            targetRotation = targetRotation * helperRotation;
+            capsuleCollider.rotation = targetRotation;
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -292,7 +329,7 @@ public class MovementSystem : MonoBehaviour
         }
     }
 
-    private Vector3 FindTargetRotation()
+    private Vector3 FindAverageNormal()
     {
         List<Vector3> normals = new List<Vector3>();
         foreach (Transform rayOrigin in rayOrigins)
@@ -311,12 +348,21 @@ public class MovementSystem : MonoBehaviour
         float normalSumZ = 0;
         foreach (Vector3 normal in normals)
         {
-            normalSumX += normal.x;
-            normalSumY += normal.y;
-            normalSumZ += normal.z;
+            if (normal.y > 0f)
+            {
+                normalSumX += normal.x;
+                normalSumY += normal.y;
+                normalSumZ += normal.z;
+            }
+            else
+            {
+                normalSumX -= normal.x;
+                normalSumY -= normal.y;
+                normalSumZ -= normal.z;
+            }
         }
-        Vector3 averageNormal = new Vector3(normalSumX / normals.Count, normalSumY / normals.Count, normalSumZ / normals.Count);
-        return Quaternion.FromToRotation(Vector3.up, averageNormal).eulerAngles;
+        Vector3 averageNormal = new (normalSumX / normals.Count, normalSumY / normals.Count, normalSumZ / normals.Count);
+        return averageNormal;
     }
 
     public void WriteHigscoreEntry(string name)
