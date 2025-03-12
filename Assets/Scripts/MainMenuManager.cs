@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.IO;
 using System.Collections.Generic;
 using TMPro;
+using UnityEngine.InputSystem;
 
 public class MainMenuManager : MonoBehaviour
 {
@@ -11,20 +11,17 @@ public class MainMenuManager : MonoBehaviour
     public GameObject highscoreView;
 
     // Higscore Logic
-    TextReader textReader;
+    public FileHandler fileHandler;
     public GameObject highscoreContent;
     public GameObject highscoreEntryPrefab;
+
+    // ReCenter Tool
+    public ReCenterTool reCenterTool;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        string highscoreFilePath = Application.persistentDataPath + "/Data/HighScoreData.txt";
-        if (File.Exists(highscoreFilePath))
-        {
-            textReader = new StreamReader(highscoreFilePath);
-            LoadHighscores();
-            textReader.Close();
-        }
+        LoadHighscores();
     }
 
     // Update is called once per frame
@@ -61,14 +58,7 @@ public class MainMenuManager : MonoBehaviour
 
     void LoadHighscores()
     {
-        SortedList<float, (string, string)> highscoreEntries = new SortedList<float, (string, string)>();
-        while (textReader.ReadLine() == "_")
-        {
-            string date = textReader.ReadLine();
-            float time = float.Parse(textReader.ReadLine());
-            string name = textReader.ReadLine();
-            highscoreEntries.Add(time, (name, date));
-        }
+        SortedList<float, (string, string)> highscoreEntries = fileHandler.GetHighscores();
         foreach (var entry in highscoreEntries)
         {
             GameObject entryPrefab = GameObject.Instantiate(highscoreEntryPrefab);
@@ -84,5 +74,13 @@ public class MainMenuManager : MonoBehaviour
     public void OnSampleButtonPressed()
     {
         SceneManager.LoadScene(3);
+    }
+
+    public void OnReCenterInput(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            reCenterTool.CalibrationReCenter();
+        }
     }
 }

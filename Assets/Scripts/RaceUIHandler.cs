@@ -92,10 +92,15 @@ public class RaceUIHandler : MonoBehaviour
                 }
             }
         }
-        else
-        {
-            countdownText.gameObject.SetActive(false);
-        }
+        countdownText.gameObject.SetActive(showCountdown);
+    }
+
+    public void ShowPauseText()
+    {
+        countdownText.text = "Paused";
+        countdownText.gameObject.SetActive(true);
+        roundCounterText.gameObject.SetActive(false);
+        wrongDirectionText.gameObject.SetActive(false);
     }
 
     public void ActivateHighscoreInput()

@@ -1,12 +1,13 @@
 using UnityEngine;
-using System.IO;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 public class MovementSystem : MonoBehaviour
 {
     // Race Logic
     float timer = 0;
-    public float countdown = 5f;
+    public float countdownValue = 5f;
+    float countdown = 5f;
     bool isMoving = false;
     bool isOngoingRace = true;
     bool isCountdownGracePeriod = false;
@@ -19,8 +20,7 @@ public class MovementSystem : MonoBehaviour
     public Transform[] rayOrigins;
 
     // File Management
-    TextReader reader;
-    string highscoreDataPath;
+    public FileHandler fileHandler;
 
     // Physics
     float speed = 0f;
@@ -49,36 +49,25 @@ public class MovementSystem : MonoBehaviour
     bool isRespawning = false;
     float respawnTimer = 1f;
 
-    // Higscore Input
+    // Race UI
     public RaceUIHandler uIHandler;
+
+    // Pause Logic
+    bool isPaused = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         //lastFixedUpdateDirection = new (chairTracker.forward.x, 0f, chairTracker.forward.z);
-        string path = Application.persistentDataPath + "/Data/";
 
         // Get Forward & Backward Positions
-        string calibrationPath = path + "CalibrationData.txt";
-        if (File.Exists(calibrationPath))
+        (float fvalue, float bvalue) = fileHandler.GetForwardAndBackwardValues();
+        if (fvalue > bvalue)
         {
-            reader = new StreamReader(calibrationPath);
-            float fvalue = float.Parse(reader.ReadLine());
-            float bvalue = float.Parse(reader.ReadLine());
-            reader.Close();
-            if (fvalue > bvalue)
-            {
-                forwardPosition = fvalue;
-                backwardPosition = bvalue;
-            }
+            forwardPosition = fvalue;
+            backwardPosition = bvalue;
         }
-
-        // Open HighscoreWriter
-        highscoreDataPath = path + "HighScoreData.txt";
-        if (!File.Exists(highscoreDataPath))
-        {
-            File.Create(highscoreDataPath);
-        }
+        countdown = countdownValue;
     }
 
     // Update is called once per frame
@@ -92,7 +81,8 @@ public class MovementSystem : MonoBehaviour
             {
                 isMoving = true;
                 isCountdownGracePeriod = true;
-                countdown = 1f;
+                countdown = 1f; // Used to show "Go!" for one second after Countdown
+                chairRigidBody.useGravity = true;
             }
         }
         else
@@ -119,7 +109,7 @@ public class MovementSystem : MonoBehaviour
             speed = 0f;
             Transform lastCheckPoint = FindLastCheckpointPosition();
             this.transform.position = lastCheckPoint.position;
-            reCenterTool.Rotate(lastCheckPoint.eulerAngles);
+            reCenterTool.Rotate(lastCheckPoint.eulerAngles.y);
         }
         if (isRespawning)
         {
@@ -141,7 +131,7 @@ public class MovementSystem : MonoBehaviour
             timer += Time.fixedDeltaTime;
             // Physics
             // Get speed
-            float backRestRotation = chairTracker.eulerAngles.x - trackingOrigin.eulerAngles.x;
+            float backRestRotation = chairTracker.eulerAngles.x - trackingOrigin.transform.eulerAngles.x;
             if (backRestRotation < 180f)
             {
                 backRestRotation += 360f;
@@ -163,7 +153,7 @@ public class MovementSystem : MonoBehaviour
             }
 
             // Get direction
-            Vector3 direction = chairTracker.forward;
+            Vector3 direction = reCenterTool.GetChairTrackerForward();
             direction.y = 0f;
             direction.Normalize();
             //lastFixedUpdateDirection = direction;
@@ -182,7 +172,7 @@ public class MovementSystem : MonoBehaviour
             targetRotation = Quaternion.LookRotation(averageNormal, Vector3.forward);
             targetRotation = targetRotation * helperRotation;
             Vector3 targetRotationEulerAngles = targetRotation.eulerAngles;
-            Vector3 actualRotationEulerAngles = trackingOrigin.eulerAngles;
+            Vector3 actualRotationEulerAngles = this.transform.eulerAngles;
             if (targetRotationEulerAngles != actualRotationEulerAngles)
             {
                 if (targetRotationEulerAngles.x > 180f && actualRotationEulerAngles.x < 180f)
@@ -197,7 +187,7 @@ public class MovementSystem : MonoBehaviour
                     }
                 }
 
-                /*if (targetRotationEulerAngles.y > 180f && actualRotationEulerAngles.y < 180f)
+                if (targetRotationEulerAngles.y > 180f && actualRotationEulerAngles.y < 180f)
                 {
                     actualRotationEulerAngles.y += 360f;
                 }
@@ -207,7 +197,7 @@ public class MovementSystem : MonoBehaviour
                     {
                         actualRotationEulerAngles.y -= 360f;
                     }
-                }*/
+                }
 
                 if (targetRotationEulerAngles.z > 180f && actualRotationEulerAngles.z < 180f)
                 {
@@ -233,7 +223,7 @@ public class MovementSystem : MonoBehaviour
                     }
                 }
 
-                /*if (targetRotationEulerAngles.y < actualRotationEulerAngles.y)
+                if (targetRotationEulerAngles.y < actualRotationEulerAngles.y)
                 {
                     actualRotationEulerAngles.y = Mathf.Clamp(actualRotationEulerAngles.y - rotationStepY, targetRotationEulerAngles.y, actualRotationEulerAngles.y);
                 }
@@ -243,7 +233,7 @@ public class MovementSystem : MonoBehaviour
                     {
                         actualRotationEulerAngles.y = Mathf.Clamp(actualRotationEulerAngles.y + rotationStepY, actualRotationEulerAngles.y, targetRotationEulerAngles.y);
                     }
-                }*/
+                }
 
                 if (targetRotationEulerAngles.z < actualRotationEulerAngles.z)
                 {
@@ -300,6 +290,43 @@ public class MovementSystem : MonoBehaviour
                 break;
             default:
                 break;
+        }
+    }
+
+    public void OnReCenterInput(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            PauseMovement();
+            Vector3 targetPosition = capsuleCollider.position;
+            float targetRotation = capsuleCollider.eulerAngles.y;
+            reCenterTool.ReCenter(targetPosition, targetRotation);
+        }
+    }
+
+    public void OnPauseInput(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            isPaused = !isPaused;
+            PauseMovement(isPaused);
+        }
+    }
+
+    private void PauseMovement(bool state = true)
+    {
+        if (state)
+        {
+            chairRigidBody.linearVelocity = Vector3.zero;
+            chairRigidBody.useGravity = false;
+            isOngoingRace = false;
+            isMoving = false;
+            uIHandler.ShowPauseText();
+        }
+        else
+        {
+            isOngoingRace = true;
+            countdown = 3f;
         }
     }
 
@@ -372,6 +399,6 @@ public class MovementSystem : MonoBehaviour
         message[1] = System.DateTime.Today.ToShortDateString();
         message[2] = timer.ToString();
         message[3] = name;
-        File.AppendAllLines(highscoreDataPath, message);
+        fileHandler.WriteHighscore(message);
     }
 }

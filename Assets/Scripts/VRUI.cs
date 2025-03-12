@@ -4,6 +4,7 @@ public class VRUI : MonoBehaviour
 {
     public GameObject canvas;
     public GameObject centerEye;
+    public Transform rotationPoint;
     public float distance = 6f;
     public float hight = 1.5f;
     public float adjustMargin = 20f;
@@ -19,8 +20,8 @@ public class VRUI : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float headRotation = centerEye.transform.localEulerAngles.y;
-        float canvasRotation = transform.localEulerAngles.y;
+        float headRotation = centerEye.transform.eulerAngles.y;
+        float canvasRotation = rotationPoint.eulerAngles.y;
         if (headRotation - canvasRotation > 180)
         {
             canvasRotation += 360;
@@ -53,11 +54,11 @@ public class VRUI : MonoBehaviour
             {
                 isInFocus = true;
             }
-            transform.SetLocalPositionAndRotation(new(0, 0, 0), Quaternion.Euler(0, canvasRotation, 0));
+            rotationPoint.SetLocalPositionAndRotation(new(0, 0, 0), Quaternion.Euler(0, canvasRotation, 0));
         }
     }
     public void UpdateUIRotationImmediately()
     {
-        transform.SetLocalPositionAndRotation(new(0, 0, 0), Quaternion.Euler(0, centerEye.transform.localEulerAngles.y, 0));
+        rotationPoint.SetLocalPositionAndRotation(new(0, 0, 0), Quaternion.Euler(0, centerEye.transform.eulerAngles.y, 0));
     }
 }

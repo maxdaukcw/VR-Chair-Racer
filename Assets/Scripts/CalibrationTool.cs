@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using TMPro;
-using System.IO;
 
 public class CalibrationTool : MonoBehaviour
 {
@@ -23,36 +22,21 @@ public class CalibrationTool : MonoBehaviour
     // Re-Center Tool
     public ReCenterTool reCenterTool;
 
+    // Data Writing
+    public FileHandler fileHandler;
+
     // Internal Logic
     int state = 0;
-    OVRDisplay ovrDisplay;
-    FileStream file;
-    TextWriter writer;
+    Vector3 controllerOffset;
+    Quaternion controllerDirectionOffset;
+    //Vector3 controllerEulerOffset;
+    float forwadValue;
+    float backwardValue;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        ovrDisplay = OVRManager.display;
-        ovrDisplay.RecenteredPose += OnReCenter;
-        string directoryPath = Application.persistentDataPath + "/Data/";
-        string filePath = directoryPath + "CalibrationData.txt";
-        if (File.Exists(filePath))
-        {
-            File.Delete(filePath);
-        }
-        else
-        {
-            if (!Directory.Exists(directoryPath))
-            {
-                Directory.CreateDirectory(directoryPath);
-            }
-        }
-        file = File.Create(filePath);
-        file.Close();
-        writer = new StreamWriter(filePath);
-
         // Debug
-        Debug.Log(filePath);
         debugText.gameObject.SetActive(showDebugText);
     }
 
@@ -66,13 +50,12 @@ public class CalibrationTool : MonoBehaviour
     {
         if (context.performed)
         {
-            string data;
             float value;
             switch (state)
             {
                 case 0:
                     // Re-Center
-                    DoDebugReCenter();
+                    DoCalibrationReCenter();
                     break;
                 case 1:
                     leanForwardText.SetActive(false);
@@ -84,23 +67,21 @@ public class CalibrationTool : MonoBehaviour
                     {
                         value += 360f;
                     }
-                    data = value.ToString();
-                    writer.WriteLine(data);
+                    forwadValue = value;
 
                     // Debug
-                    debugText.text = data;
+                    debugText.text = value.ToString();
 
                     state = 2;
                     break;
                 case 2:
                     // Save backward position
                     value = chairTracker.eulerAngles.x;
-                    data = value.ToString();
-                    writer.WriteLine(data);
-                    writer.Close();
+                    backwardValue = value;
+                    fileHandler.SaveBackrestData(forwadValue, backwardValue);
 
                     // Debug
-                    debugText.text = data;
+                    debugText.text = value.ToString();
 
                     // Load Main Menue
                     SceneManager.LoadScene(1);
@@ -112,31 +93,23 @@ public class CalibrationTool : MonoBehaviour
         }
     }
 
-    void DoDebugReCenter()
+    public void OnSecondaryButtonPressed(InputAction.CallbackContext context)
     {
-        if (showDebugText)
+        if (context.performed)
         {
-            ovrDisplay.RecenterPose();
+            DoCalibrationReCenter();
         }
     }
 
-    void OnReCenter()
+    void DoCalibrationReCenter()
     {
-        if (state == 0)
-        {
-            reCenterText.SetActive(false);
-            leanForwardText.SetActive(true);
-            state = 1;
-            reCenterTool.Rotate(new(0, 0, 0));
-        }
-        else
-        {
-            reCenterText.SetActive(true);
-            leanForwardText.SetActive(false);
-            leanBackwardText.SetActive(false);
-            state = 0;
-        }
+        reCenterTool.CalibrationReCenter();
+        reCenterText.SetActive(false);
+        leanForwardText.SetActive(true);
+        leanBackwardText.SetActive(false);
+        state = 1;
+
+        // Debug
         debugText.text = "Recenter";
-        Debug.Log("Recenter");
     }
 }
