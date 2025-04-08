@@ -32,6 +32,10 @@ public class MovementSystem : MonoBehaviour
     public float forwardPosition = 360f;
     public float backwardPosition = 350f;
 
+    // Boost Logic
+    public float boostValue = 5f;
+    bool boost = false;
+
     // Rotation
     float rayLength = 0.5f;
     float rotationStep = 0.125f;
@@ -129,7 +133,9 @@ public class MovementSystem : MonoBehaviour
         if (isMoving)
         {
             timer += Time.fixedDeltaTime;
+            
             // Physics
+
             // Get speed
             float backRestRotation = chairTracker.eulerAngles.x - trackingOrigin.transform.eulerAngles.x;
             if (backRestRotation < 180f)
@@ -150,6 +156,13 @@ public class MovementSystem : MonoBehaviour
                 {
                     speed = Mathf.Clamp(speed - speedStep, targetSpeed, speed);
                 }
+            }
+
+            // Include Boost in Speed
+            if (boost)
+            {
+                speed += boostValue;
+                boost = false;
             }
 
             // Get direction
@@ -260,6 +273,7 @@ public class MovementSystem : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         string tag = other.tag;
+        Accelerator accelerator;
         switch (tag)
         {
             case "Checkpoint":
@@ -288,6 +302,33 @@ public class MovementSystem : MonoBehaviour
                     uIHandler.ShowWrongDirectionText();
                 }
                 break;
+            case "HeadBox":
+                accelerator = other.gameObject.GetComponentInParent<Accelerator>();
+                accelerator.OnHeadboxEnter(this);
+                break;
+            case "HandBox":
+                accelerator = other.gameObject.GetComponentInParent<Accelerator>();
+                accelerator.OnHandboxEnter(this);
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        string tag = other.tag;
+        Accelerator accelerator;
+        switch (tag)
+        {
+            case "HeadBox":
+                accelerator = other.gameObject.GetComponentInParent<Accelerator>();
+                accelerator.OnHeadboxExit(this);
+                break;
+            case "HandBox":
+                accelerator = other.gameObject.GetComponentInParent<Accelerator>();
+                accelerator.OnHandboxExit(this);
+                break;
             default:
                 break;
         }
@@ -308,8 +349,7 @@ public class MovementSystem : MonoBehaviour
     {
         if (context.performed)
         {
-            isPaused = !isPaused;
-            PauseMovement(isPaused);
+            PauseMovement(!isPaused);
         }
     }
 
@@ -317,6 +357,7 @@ public class MovementSystem : MonoBehaviour
     {
         if (state)
         {
+            isPaused = true;
             chairRigidBody.linearVelocity = Vector3.zero;
             chairRigidBody.useGravity = false;
             isOngoingRace = false;
@@ -325,6 +366,7 @@ public class MovementSystem : MonoBehaviour
         }
         else
         {
+            isPaused = false;
             isOngoingRace = true;
             countdown = 3f;
         }
@@ -400,5 +442,10 @@ public class MovementSystem : MonoBehaviour
         message[2] = timer.ToString();
         message[3] = name;
         fileHandler.WriteHighscore(message);
+    }
+
+    public void AddBoost()
+    {
+        boost = true;
     }
 }

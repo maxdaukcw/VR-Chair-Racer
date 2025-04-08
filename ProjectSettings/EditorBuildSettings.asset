@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/BodyTrackingSample.unity
+    guid: 2a1c80c002205db488f3e34511eec256
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: c54ec42e66d773140bd616c859bd60d3, type: 2}
     com.unity.input.settings: {fileID: 11400000, guid: f5a92e5bcf3d7ec40b571168f85c44a0, type: 2}

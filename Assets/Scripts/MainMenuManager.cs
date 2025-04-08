@@ -76,6 +76,11 @@ public class MainMenuManager : MonoBehaviour
         SceneManager.LoadScene(3);
     }
 
+    public void OnTrackingTestButtonPressed()
+    {
+        SceneManager.LoadScene(4);
+    }
+
     public void OnReCenterInput(InputAction.CallbackContext context)
     {
         if (context.performed)

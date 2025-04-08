@@ -398,8 +398,8 @@ RectTransform:
   m_GameObject: {fileID: 23898120}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.01778158, y: 0.01778158, z: 0.03556316}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.010964477, y: 0.010964477, z: 0.021928955}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 623607025}
   - {fileID: 1043405136}
@@ -4963,6 +4963,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1881661223}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &650516488
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1401049748}
+    m_Modifications:
+    - target: {fileID: 106719106145556050, guid: 6103ef5d90d602545af4eb910563af03, type: 3}
+      propertyPath: m_Name
+      value: DebugAxes
+      objectReference: {fileID: 0}
+    - target: {fileID: 2955065463934218945, guid: 6103ef5d90d602545af4eb910563af03, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2955065463934218945, guid: 6103ef5d90d602545af4eb910563af03, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2955065463934218945, guid: 6103ef5d90d602545af4eb910563af03, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2955065463934218945, guid: 6103ef5d90d602545af4eb910563af03, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2955065463934218945, guid: 6103ef5d90d602545af4eb910563af03, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2955065463934218945, guid: 6103ef5d90d602545af4eb910563af03, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2955065463934218945, guid: 6103ef5d90d602545af4eb910563af03, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2955065463934218945, guid: 6103ef5d90d602545af4eb910563af03, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2955065463934218945, guid: 6103ef5d90d602545af4eb910563af03, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2955065463934218945, guid: 6103ef5d90d602545af4eb910563af03, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6103ef5d90d602545af4eb910563af03, type: 3}
 --- !u!1 &660602179
 GameObject:
   m_ObjectHideFlags: 0
@@ -8672,6 +8729,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _hand: {fileID: 1309574900}
+--- !u!4 &1312872089 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2955065463934218945, guid: 6103ef5d90d602545af4eb910563af03, type: 3}
+  m_PrefabInstance: {fileID: 650516488}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1313759967
 GameObject:
   m_ObjectHideFlags: 0
@@ -9400,7 +9462,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1312872089}
   m_Father: {fileID: 801284302}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1404085100
@@ -10374,6 +10437,7 @@ MonoBehaviour:
   canvas: {fileID: 23898120}
   centerEye: {fileID: 1150985259}
   rotationPoint: {fileID: 283312870}
+  fileHandler: {fileID: 1865824933}
   distance: 4
   hight: 1.5
   adjustMargin: 50
@@ -14960,7 +15024,15 @@ MonoBehaviour:
   resetHmdPoseOnRelease: 1
   resetHmdPoseByMiddleMouseButton: 1
   activateKeys: 3201000031010000
+  activateKeyBindings:
+  - <Keyboard>/leftCtrl
+  - <Keyboard>/rightCtrl
+  - <Keyboard>/f1
   pitchKeys: 3401000033010000
+  pitchKeyBindings:
+  - <Keyboard>/leftAlt
+  - <Keyboard>/rightAlt
+  - <Keyboard>/f2
 --- !u!114 &2135520032
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14976,9 +15048,13 @@ MonoBehaviour:
   useRecommendedMSAALevel: 1
   _monoscopic: 0
   _sharpenType: 0
-  enableDynamicResolution: 0
+  _enableDynamicResolution: 0
   minDynamicResolutionScale: 1
   maxDynamicResolutionScale: 1
+  quest2MinDynamicResolutionScale: 1
+  quest2MaxDynamicResolutionScale: 1
+  quest3MinDynamicResolutionScale: 1
+  quest3MaxDynamicResolutionScale: 1
   minRenderScale: 0.7
   maxRenderScale: 1
   _headPoseRelativeOffsetRotation: {x: 0, y: 0, z: 0}
@@ -15037,6 +15113,7 @@ MonoBehaviour:
   SimultaneousHandsAndControllersEnabled: 0
   _readOnlyWideMotionModeHandPosesEnabled: 0
   wideMotionModeHandPosesEnabled: 0
+  dynamicResolutionVersion: 1
 --- !u!114 &2135520033
 MonoBehaviour:
   m_ObjectHideFlags: 0

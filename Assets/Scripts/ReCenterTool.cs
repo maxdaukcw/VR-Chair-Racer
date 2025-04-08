@@ -14,6 +14,7 @@ public class ReCenterTool : MonoBehaviour
     Vector3 trackingOriginOffset;
     Quaternion trackingOriginRotationOffset;
     Quaternion controllerForwardRotationOffset;
+    float uiHight;
 
     // File Management
     public FileHandler fileHandler;
@@ -43,9 +44,10 @@ public class ReCenterTool : MonoBehaviour
 
         trackingOriginOffset = trackingOrigin.localPosition;
         trackingOriginRotationOffset = trackingOrigin.localRotation;
-        chairTracker.SetPositionAndRotation(chairTracker.position, new Quaternion(0, 0, 0, 0));
+        chairTracker.SetPositionAndRotation(chairTracker.position, Quaternion.Euler(0, currentRotation, 0));
         controllerForwardRotationOffset = chairTracker.localRotation;
-        fileHandler.SaveTrackingData(trackingOriginOffset, trackingOriginRotationOffset, controllerForwardRotationOffset);
+        uiHight = centerEye.localPosition.y;
+        fileHandler.SaveTrackingData(trackingOriginOffset, trackingOriginRotationOffset, controllerForwardRotationOffset, uiHight);
         UpdateUI();
     }
 
@@ -56,7 +58,7 @@ public class ReCenterTool : MonoBehaviour
         trackingOrigin.localEulerAngles = new(0, rotationValue, 0);
 
         trackingOriginRotationOffset = trackingOrigin.rotation;
-        fileHandler.SaveTrackingData(trackingOriginOffset, trackingOriginRotationOffset, controllerForwardRotationOffset);
+        fileHandler.SaveTrackingData(trackingOriginOffset, trackingOriginRotationOffset, controllerForwardRotationOffset, uiHight);
     }
 
     public void CalibrationReCenter()
@@ -77,9 +79,10 @@ public class ReCenterTool : MonoBehaviour
         // Get Tracker Offsets
         trackingOriginOffset = trackingOrigin.localPosition;
         trackingOriginRotationOffset = trackingOrigin.localRotation;
-        chairTracker.SetPositionAndRotation(chairTracker.position, new Quaternion(0, 0, 0, 0));
+        chairTracker.SetPositionAndRotation(chairTracker.position, Quaternion.Euler(0, 0, 0));
         controllerForwardRotationOffset = chairTracker.localRotation;
-        fileHandler.SaveTrackingData(trackingOriginOffset, trackingOriginRotationOffset, controllerForwardRotationOffset);
+        uiHight = centerEye.localPosition.y;
+        fileHandler.SaveTrackingData(trackingOriginOffset, trackingOriginRotationOffset, controllerForwardRotationOffset, uiHight);
         UpdateUI();
     }
 

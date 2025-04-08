@@ -5,6 +5,10 @@ TagManager:
   serializedVersion: 3
   tags:
   - Checkpoint
+  - HeadBox
+  - HandBox
+  - Head
+  - Hand
   layers:
   - Default
   - TransparentFX
@@ -12,8 +16,8 @@ TagManager:
   - HiddenMesh
   - Water
   - UI
-  - 
-  - 
+  - HeadBox
+  - HandBox
   - 
   - 
   - Character
@@ -39,6 +43,9 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Pre
+    uniqueID: 1819804221
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0

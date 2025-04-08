@@ -12,6 +12,7 @@ public class FileHandler : MonoBehaviour
     Vector3 trackingOriginOffset;
     Quaternion trackingOriginRotationOffset;
     Quaternion controllerForwardRotationOffset;
+    float uiHight;
     float backRestForwardValue;
     float backRestBackwardValue;
     bool dataNotRead = true;
@@ -76,6 +77,8 @@ public class FileHandler : MonoBehaviour
         w = float.Parse(dataReader.ReadLine());
         controllerForwardRotationOffset = new Quaternion(x, y, z, w);
 
+        uiHight = float.Parse(dataReader.ReadLine());
+
         backRestForwardValue = float.Parse(dataReader.ReadLine());
 
         backRestBackwardValue = float.Parse(dataReader.ReadLine());
@@ -107,6 +110,8 @@ public class FileHandler : MonoBehaviour
         writer.WriteLine(controllerForwardRotationOffset.y);
         writer.WriteLine(controllerForwardRotationOffset.z);
         writer.WriteLine(controllerForwardRotationOffset.w);
+
+        writer.WriteLine(uiHight);
 
         writer.WriteLine(backRestForwardValue);
 
@@ -142,6 +147,15 @@ public class FileHandler : MonoBehaviour
         return controllerForwardRotationOffset;
     }
 
+    public float GetUIHight()
+    {
+        if (dataNotRead)
+        {
+            ReadData();
+        }
+        return uiHight;
+    }
+
     public (float, float) GetForwardAndBackwardValues()
     {
         if (dataNotRead)
@@ -151,11 +165,12 @@ public class FileHandler : MonoBehaviour
         return (backRestForwardValue, backRestBackwardValue);
     }
 
-    public void SaveTrackingData(Vector3 offset, Quaternion offsetRotation, Quaternion directionRotationOffset)
+    public void SaveTrackingData(Vector3 offset, Quaternion offsetRotation, Quaternion directionRotationOffset, float uiHight)
     {
         trackingOriginOffset = offset;
         trackingOriginRotationOffset = offsetRotation;
         controllerForwardRotationOffset = directionRotationOffset;
+        this.uiHight = uiHight;
         hasNewTrackingData = true;
     }
 

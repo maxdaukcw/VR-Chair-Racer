@@ -5,6 +5,7 @@ public class VRUI : MonoBehaviour
     public GameObject canvas;
     public GameObject centerEye;
     public Transform rotationPoint;
+    public FileHandler fileHandler;
     public float distance = 6f;
     public float hight = 1.5f;
     public float adjustMargin = 20f;
@@ -59,6 +60,7 @@ public class VRUI : MonoBehaviour
     }
     public void UpdateUIRotationImmediately()
     {
+        canvas.transform.localPosition = new(0, fileHandler.GetUIHight(), distance);
         rotationPoint.SetLocalPositionAndRotation(new(0, 0, 0), Quaternion.Euler(0, centerEye.transform.eulerAngles.y, 0));
     }
 }
