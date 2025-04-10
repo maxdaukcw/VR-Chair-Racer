@@ -85,7 +85,7 @@ public class MainMenuManager : MonoBehaviour
     {
         if (context.performed)
         {
-            reCenterTool.CalibrationReCenter();
+            reCenterTool.ReCenter(reCenterTool.worldSpacepositionMarker.position, reCenterTool.worldSpacepositionMarker.eulerAngles.y);
         }
     }
 }
