@@ -103,7 +103,7 @@ public class CalibrationTool : MonoBehaviour
 
     void DoCalibrationReCenter()
     {
-        reCenterTool.CalibrationReCenter();
+        reCenterTool.CalibrationReCenter(this);
         reCenterText.SetActive(false);
         leanForwardText.SetActive(true);
         leanBackwardText.SetActive(false);
@@ -111,5 +111,13 @@ public class CalibrationTool : MonoBehaviour
 
         // Debug
         debugText.text = "Recenter";
+    }
+
+    public void ShowDebugText(string text)
+    {
+        if (showDebugText)
+        {
+            debugText.text = text;
+        }
     }
 }
