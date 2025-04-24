@@ -72,6 +72,13 @@ public class MovementSystem : MonoBehaviour
             backwardPosition = bvalue;
         }
         countdown = countdownValue;
+
+        // Position at StartPosition
+        this.transform.position = startPosition.position;
+        reCenterTool.Rotate(startPosition.eulerAngles.y);
+
+        // Debug Pause
+        //PauseMovement();
     }
 
     // Update is called once per frame

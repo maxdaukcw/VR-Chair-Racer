@@ -37,7 +37,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void OnMultiplayerButtonPressed()
     {
-
+        SceneManager.LoadScene(5);
     }
 
     public void OnReCenterButtonPressed()
