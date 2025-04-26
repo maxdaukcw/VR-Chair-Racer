@@ -10,12 +10,13 @@ public class VRUI : MonoBehaviour
     public float hight = 1.5f;
     public float adjustMargin = 20f;
     public float adjustSpeed = 10f;
+    public bool hasAdjustableHight = true;
     bool isInFocus = true;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        canvas.transform.Translate(new(0, hight, distance));
+        canvas.transform.localPosition = new(0, hight, distance);
     }
 
     // Update is called once per frame
@@ -60,7 +61,10 @@ public class VRUI : MonoBehaviour
     }
     public void UpdateUIRotationImmediately()
     {
-        canvas.transform.localPosition = new(0, fileHandler.GetUIHight(), distance);
+        if (hasAdjustableHight)
+        {
+            canvas.transform.localPosition = new(0, fileHandler.GetUIHight(), distance);
+        }
         rotationPoint.SetLocalPositionAndRotation(new(0, 0, 0), Quaternion.Euler(0, centerEye.transform.eulerAngles.y, 0));
     }
 }

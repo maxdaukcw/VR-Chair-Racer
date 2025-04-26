@@ -1112,13 +1112,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 382187569434829678}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.05, y: 0.05, z: 0.05}
+  m_LocalRotation: {x: 0.43170503, y: -0, z: -0, w: 0.9020149}
+  m_LocalPosition: {x: -0.0046, y: -0.0275, z: -0.0231}
+  m_LocalScale: {x: 0.07164278, y: 0.12311778, z: 0.05}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2949644602852369899}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 51.152, y: 0, z: 0}
 --- !u!65 &6837074678695230895
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2263,7 +2263,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2187525667689975608}
@@ -6240,7 +6240,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 5817f7c0-f2a5-45f9-a5ca-64264e0166e8
-  instanceId: 45c54435-2a6c-4981-b1c2-0b7a754bc976
+  instanceId: 82551197-f8f2-446c-812f-eb9daa2e3f90
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -7057,7 +7057,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 0393ca30-f2a9-4865-a40f-f9a68d01c3a9
-  instanceId: 7ea65996-cb8f-42be-83ed-9ddd521dc385
+  instanceId: 0c40841a-2b9b-4021-8bc3-0dd7b0937577
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -7411,7 +7411,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: e47682b9-c270-40b1-b16d-90b627a5ce1b
-  instanceId: 6ef32613-2431-4929-82a2-927a73d30124
+  instanceId: 6d6bd9ca-6f9e-49fb-80f6-7ec807d3da9e
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -7452,7 +7452,7 @@ MonoBehaviour:
   quest2MinDynamicResolutionScale: 0.7
   quest2MaxDynamicResolutionScale: 1.3
   quest3MinDynamicResolutionScale: 0.7
-  quest3MaxDynamicResolutionScale: 1.6
+  quest3MaxDynamicResolutionScale: 1.3
   minRenderScale: 0.7
   maxRenderScale: 1
   _headPoseRelativeOffsetRotation: {x: 0, y: 0, z: 0}
@@ -7511,7 +7511,7 @@ MonoBehaviour:
   SimultaneousHandsAndControllersEnabled: 0
   _readOnlyWideMotionModeHandPosesEnabled: 0
   wideMotionModeHandPosesEnabled: 0
-  dynamicResolutionVersion: 0
+  dynamicResolutionVersion: 1
 --- !u!114 &2788152354257897716
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8217,7 +8217,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 81f55626-5fad-45e9-a1df-184f330da7ba
-  instanceId: 997cd360-789a-4b74-ae22-9db576a7fd0e
+  instanceId: 1887d805-207f-4fc4-9659-ac428d0d810a
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -11142,6 +11142,37 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+--- !u!1 &5879424078091544443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 148208816376764064}
+  m_Layer: 10
+  m_Name: ChairPositionMarker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &148208816376764064
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5879424078091544443}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5093815604397477870}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5882506396171025654
 GameObject:
   m_ObjectHideFlags: 0
@@ -13107,7 +13138,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: bc3f7b21-a55c-4cf7-b9c6-78d4341573a4
-  instanceId: a55ff819-6fe2-4279-bea2-e5d311458b28
+  instanceId: 539d82da-802b-4259-9f93-5a4780fc411d
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -13403,7 +13434,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 8b26b298-7bf4-490e-b245-a039c0184303
-  instanceId: 6674042e-3b2b-44c2-b160-aac060e2f100
+  instanceId: 685a9c0e-3876-4d01-9b7c-84665457fece
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -13970,7 +14001,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 8b26b298-7bf4-490e-b245-a039c0184303
-  instanceId: c8f75881-71b4-403e-a3c4-69a071cdedc3
+  instanceId: d029ff6f-b8bb-4946-9e22-08a8be2b4ede
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -15325,7 +15356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 5817f7c0-f2a5-45f9-a5ca-64264e0166e8
-  instanceId: 47010017-8462-4f1b-b31c-7897c49c58ae
+  instanceId: a6bb48ec-4d0b-4e7c-ae11-812267a07239
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -16693,11 +16724,12 @@ MonoBehaviour:
   - {fileID: 9105327103654848404}
   - {fileID: 5430675472882215169}
   fileHandler: {fileID: 2864302435976895263}
-  minSpeed: 5
-  maxSpeed: 15
+  minSpeed: 7
+  maxSpeed: 12
   speedStep: 0.5
   forwardPosition: 360
   backwardPosition: 340
+  boostValue: 2
   checkpoints:
   - {fileID: 0}
   - {fileID: 0}
@@ -17048,6 +17080,7 @@ Transform:
   - {fileID: 2949644602852369899}
   - {fileID: 777490857094392736}
   - {fileID: 6781865953522533359}
+  - {fileID: 148208816376764064}
   m_Father: {fileID: 3215966112377335036}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8814089648208224825
@@ -17353,7 +17386,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: bc3f7b21-a55c-4cf7-b9c6-78d4341573a4
-  instanceId: 8aec656d-5951-49c4-ae46-857f7ec0278d
+  instanceId: f1dda53a-8060-48ee-8ac8-fff5ce51b7a0
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -17945,6 +17978,10 @@ PrefabInstance:
       propertyPath: ui
       value: 
       objectReference: {fileID: 257005443502649170}
+    - target: {fileID: 5277541137494567826, guid: 78fb5329af8e73c4486def0edd8de06f, type: 3}
+      propertyPath: startPosition
+      value: 
+      objectReference: {fileID: 6156884013239370131}
     - target: {fileID: 6947369457548570909, guid: 78fb5329af8e73c4486def0edd8de06f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -17997,6 +18034,10 @@ PrefabInstance:
       propertyPath: chairTracker
       value: 
       objectReference: {fileID: 6335124871892390914}
+    - target: {fileID: 7361352681203988417, guid: 78fb5329af8e73c4486def0edd8de06f, type: 3}
+      propertyPath: chairPosition
+      value: 
+      objectReference: {fileID: 148208816376764064}
     - target: {fileID: 7361352681203988417, guid: 78fb5329af8e73c4486def0edd8de06f, type: 3}
       propertyPath: leftController
       value: 

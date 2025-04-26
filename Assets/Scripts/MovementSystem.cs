@@ -113,7 +113,7 @@ public class MovementSystem : MonoBehaviour
             speed = 0f;
             Transform lastCheckPoint = FindLastCheckpointPosition();
             this.transform.position = lastCheckPoint.position;
-            reCenterTool.Rotate(lastCheckPoint.eulerAngles.y);
+            reCenterTool.RePosition(lastCheckPoint.position, lastCheckPoint.eulerAngles.y);
         }
         if (isRespawning)
         {

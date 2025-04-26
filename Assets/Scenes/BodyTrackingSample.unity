@@ -173,7 +173,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5418766324972498055, guid: 2e5ce5d2a0dda7245a9846b1d1869cc8, type: 3}
       propertyPath: handPosition
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5418766324972498055, guid: 2e5ce5d2a0dda7245a9846b1d1869cc8, type: 3}
       propertyPath: headPosition
@@ -1842,7 +1842,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5418766324972498055, guid: 2e5ce5d2a0dda7245a9846b1d1869cc8, type: 3}
       propertyPath: handPosition
-      value: 6
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5418766324972498055, guid: 2e5ce5d2a0dda7245a9846b1d1869cc8, type: 3}
       propertyPath: headPosition

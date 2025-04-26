@@ -7,16 +7,20 @@ public class FileHandler : MonoBehaviour
     // File Paths
     string dataFilePath;
     string highscoreFilePath;
+    string logFilePath;
+
+    // Log Enabled
+    public bool isLogEnabled = false;
 
     // Data Representation
     Vector3 trackingOriginOffset;
     Quaternion trackingOriginRotationOffset;
+    Vector3 chairPositionOffset;
     Quaternion controllerForwardRotationOffset;
     float uiHight;
-    float backRestForwardValue;
-    float backRestBackwardValue;
+    float backRestForwardValue = 0f;
+    float backRestBackwardValue = 0f;
     bool dataNotRead = true;
-    bool hasNewTrackingData = false;
     bool hasNewBackrestData = false;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -39,6 +43,17 @@ public class FileHandler : MonoBehaviour
             FileStream file = File.Create(highscoreFilePath);
             file.Close();
         }
+
+        // Create Log File
+        if (isLogEnabled)
+        {
+            logFilePath = directoryPath + "LogData.txt";
+            if (!File.Exists(logFilePath))
+            {
+                FileStream file = File.Create(logFilePath);
+                file.Close();
+            }
+        }
     }
 
     // Update is called once per frame
@@ -49,7 +64,7 @@ public class FileHandler : MonoBehaviour
 
     void OnDestroy()
     {
-        if (hasNewTrackingData || hasNewBackrestData)
+        if (hasNewBackrestData)
         {
             WriteData();
         }
@@ -60,17 +75,26 @@ public class FileHandler : MonoBehaviour
         float x, y, z, w;
         TextReader dataReader = new StreamReader(dataFilePath);
         
+        // Get Tracking Origin Offset
         x = float.Parse(dataReader.ReadLine());
         y = float.Parse(dataReader.ReadLine());
         z = float.Parse(dataReader.ReadLine());
         trackingOriginOffset = new(x, y , z);
 
+        // Get Tracking Origin Rotation Offset
         x = float.Parse(dataReader.ReadLine());
         y = float.Parse(dataReader.ReadLine());
         z = float.Parse(dataReader.ReadLine());
         w = float.Parse(dataReader.ReadLine());
         trackingOriginRotationOffset = new Quaternion(x, y, z, w);
 
+        // Get Chair Position Offset
+        x = float.Parse(dataReader.ReadLine());
+        y = float.Parse(dataReader.ReadLine());
+        z = float.Parse(dataReader.ReadLine());
+        chairPositionOffset = new(x, y, z);
+
+        // Get Chair Tracker Rotation Offset
         x = float.Parse(dataReader.ReadLine());
         y = float.Parse(dataReader.ReadLine());
         z = float.Parse(dataReader.ReadLine());
@@ -106,6 +130,10 @@ public class FileHandler : MonoBehaviour
         writer.WriteLine(trackingOriginRotationOffset.z);
         writer.WriteLine(trackingOriginRotationOffset.w);
 
+        writer.WriteLine(chairPositionOffset.x);
+        writer.WriteLine(chairPositionOffset.y);
+        writer.WriteLine(chairPositionOffset.z);
+
         writer.WriteLine(controllerForwardRotationOffset.x);
         writer.WriteLine(controllerForwardRotationOffset.y);
         writer.WriteLine(controllerForwardRotationOffset.z);
@@ -138,6 +166,14 @@ public class FileHandler : MonoBehaviour
         return trackingOriginRotationOffset;
     }
 
+    public Vector3 GetChairPositionOffset()
+    {
+        if (dataNotRead)
+        {
+            ReadData();
+        }
+        return chairPositionOffset;
+    }
     public Quaternion GetControllerDirectionRotationOffset()
     {
         if (dataNotRead)
@@ -165,13 +201,14 @@ public class FileHandler : MonoBehaviour
         return (backRestForwardValue, backRestBackwardValue);
     }
 
-    public void SaveTrackingData(Vector3 offset, Quaternion offsetRotation, Quaternion directionRotationOffset, float uiHight)
+    public void SaveTrackingData(Vector3 offset, Quaternion offsetRotation, Vector3 chairOffset, Quaternion directionRotationOffset, float uiHight)
     {
         trackingOriginOffset = offset;
         trackingOriginRotationOffset = offsetRotation;
+        chairPositionOffset = chairOffset;
         controllerForwardRotationOffset = directionRotationOffset;
         this.uiHight = uiHight;
-        hasNewTrackingData = true;
+        WriteData();
     }
 
     public void SaveBackrestData(float forwardValue, float backwardValue)
@@ -199,5 +236,22 @@ public class FileHandler : MonoBehaviour
     public void WriteHighscore(string[] message)
     {
         File.AppendAllLines(highscoreFilePath, message);
+    }
+
+    public void WriteLogEntry(string message)
+    {
+        if (isLogEnabled)
+        {
+            message = System.DateTime.Now.ToLongTimeString() + "    :    " + message + "\n";
+            File.AppendAllText(logFilePath, message);
+        }
+    }
+
+    public void OnApplicationQuit()
+    {
+        if (isLogEnabled)
+        {
+            File.AppendAllText(logFilePath, "-----------------------------------\n");
+        }
     }
 }

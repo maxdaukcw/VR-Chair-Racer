@@ -10,9 +10,11 @@ public class ReCenterTool : MonoBehaviour
     public VRUI ui;
 
     // Internal Logic
+    public Transform chairPosition;
     public Transform chairTracker;
     Vector3 trackingOriginOffset;
     Quaternion trackingOriginRotationOffset;
+    Vector3 chairPositionOffset;
     Quaternion controllerForwardRotationOffset;
     float uiHight;
 
@@ -33,35 +35,67 @@ public class ReCenterTool : MonoBehaviour
 
     public void ReCenter(Vector3 targetPosition, float targetRotation)
     {
+        // Rotate Forwards
         float currentRotation = centerEye.eulerAngles.y;
         float rotationValue = trackingOrigin.localEulerAngles.y + targetRotation - currentRotation;
         trackingOrigin.localEulerAngles = new(0, rotationValue, 0);
 
+        // Debug
+        fileHandler.WriteLogEntry("CalibrationReCenter: " + trackingOrigin.eulerAngles.ToString());
+
+        // Move To Origin
         Vector3 currentPosition = centerEye.position;
+        Vector3 position = trackingOrigin.localPosition + targetPosition - currentPosition;
+        position.y = 0;
+        trackingOrigin.localPosition = position;
+
+        // Debug
+        fileHandler.WriteLogEntry("CalibrationReCenter: " + trackingOrigin.position.ToString());
+
+        // Get Tracker Offsets
+        trackingOriginOffset = trackingOrigin.localPosition;
+        trackingOriginRotationOffset = trackingOrigin.localRotation;
+        chairPosition.SetPositionAndRotation(new(0, 0, 0), Quaternion.Euler(0, 0, 0));
+        chairPositionOffset = chairPosition.localPosition;
+        chairTracker.SetPositionAndRotation(chairTracker.position, Quaternion.Euler(0, 0, 0));
+        controllerForwardRotationOffset = chairTracker.localRotation;
+        uiHight = centerEye.localPosition.y;
+
+        // Debug
+        fileHandler.WriteLogEntry("CalibrationReCenter: Got Tracker Offsets");
+
+        fileHandler.SaveTrackingData(trackingOriginOffset, trackingOriginRotationOffset, chairPositionOffset, controllerForwardRotationOffset, uiHight);
+
+        // Debug
+        fileHandler.WriteLogEntry("CalibrationReCenter: Tracking Data Saved");
+
+        UpdateUI();
+    }
+
+    void Rotate(float targetRotation)
+    {
+        float currentRotation = chairTracker.eulerAngles.y;
+        float rotationValue = trackingOrigin.localEulerAngles.y + targetRotation - currentRotation;
+        trackingOrigin.localEulerAngles = new(0, rotationValue, 0);
+
+        trackingOriginRotationOffset = trackingOrigin.rotation;
+    }
+
+    public void RePosition(Vector3 targetPosition, float targetRotation)
+    {
+        Rotate(targetRotation);
+
+        Vector3 currentPosition = chairPosition.position;
         Vector3 position = trackingOrigin.localPosition + targetPosition - currentPosition;
         position.y = 0;
         trackingOrigin.localPosition = position;
 
         trackingOriginOffset = trackingOrigin.localPosition;
         trackingOriginRotationOffset = trackingOrigin.localRotation;
-        chairTracker.SetPositionAndRotation(chairTracker.position, Quaternion.Euler(0, currentRotation, 0));
-        controllerForwardRotationOffset = chairTracker.localRotation;
-        uiHight = centerEye.localPosition.y;
-        fileHandler.SaveTrackingData(trackingOriginOffset, trackingOriginRotationOffset, controllerForwardRotationOffset, uiHight);
+        fileHandler.SaveTrackingData(trackingOriginOffset, trackingOriginRotationOffset, chairPositionOffset, controllerForwardRotationOffset, uiHight);
         UpdateUI();
     }
-
-    public void Rotate(float targetRotation)
-    {
-        float currentRotation = centerEye.eulerAngles.y;
-        float rotationValue = trackingOrigin.localEulerAngles.y + targetRotation - currentRotation;
-        trackingOrigin.localEulerAngles = new(0, rotationValue, 0);
-
-        trackingOriginRotationOffset = trackingOrigin.rotation;
-        fileHandler.SaveTrackingData(trackingOriginOffset, trackingOriginRotationOffset, controllerForwardRotationOffset, uiHight);
-    }
-
-    public void CalibrationReCenter(CalibrationTool calibrationTool)
+    public void CalibrationReCenter()
     {
         // Rotate Forwards
         float targetRotation = worldSpacepositionMarker.eulerAngles.y;
@@ -70,7 +104,7 @@ public class ReCenterTool : MonoBehaviour
         trackingOrigin.localEulerAngles = new(0, rotationValue, 0);
 
         // Debug
-        calibrationTool.ShowDebugText(trackingOrigin.eulerAngles.ToString());
+        fileHandler.WriteLogEntry("CalibrationReCenter: " + trackingOrigin.eulerAngles.ToString());
 
         // Move To Origin
         Vector3 targetPosition = worldSpacepositionMarker.position;
@@ -80,22 +114,24 @@ public class ReCenterTool : MonoBehaviour
         trackingOrigin.localPosition = position;
 
         // Debug
-        calibrationTool.ShowDebugText(trackingOrigin.position.ToString());
+        fileHandler.WriteLogEntry("CalibrationReCenter: " + trackingOrigin.position.ToString());
 
         // Get Tracker Offsets
         trackingOriginOffset = trackingOrigin.localPosition;
         trackingOriginRotationOffset = trackingOrigin.localRotation;
+        chairPosition.SetPositionAndRotation(new(0, 0, 0), Quaternion.Euler(0, 0, 0));
+        chairPositionOffset = chairPosition.localPosition;
         chairTracker.SetPositionAndRotation(chairTracker.position, Quaternion.Euler(0, 0, 0));
         controllerForwardRotationOffset = chairTracker.localRotation;
         uiHight = centerEye.localPosition.y;
 
         // Debug
-        calibrationTool.ShowDebugText("Got Tracker Offsets");
+        fileHandler.WriteLogEntry("CalibrationReCenter: Got Tracker Offsets");
 
-        fileHandler.SaveTrackingData(trackingOriginOffset, trackingOriginRotationOffset, controllerForwardRotationOffset, uiHight);
+        fileHandler.SaveTrackingData(trackingOriginOffset, trackingOriginRotationOffset, chairPositionOffset, controllerForwardRotationOffset, uiHight);
 
         // Debug
-        calibrationTool.ShowDebugText("Tracking Data Saved");
+        fileHandler.WriteLogEntry("CalibrationReCenter: Tracking Data Saved");
 
         UpdateUI();
     }
@@ -108,8 +144,13 @@ public class ReCenterTool : MonoBehaviour
         trackingOriginRotationOffset = fileHandler.GetTrackingOriginRotationOffset();
         trackingOrigin.localRotation = trackingOriginRotationOffset;
 
+        chairPositionOffset = fileHandler.GetChairPositionOffset();
+        chairPosition.localPosition = chairPositionOffset;
+
         controllerForwardRotationOffset = fileHandler.GetControllerDirectionRotationOffset();
         chairTracker.SetLocalPositionAndRotation(new(0, 0, 0), controllerForwardRotationOffset);
+
+        uiHight = fileHandler.GetUIHight();
     }
 
     public Vector3 GetChairTrackerForward()

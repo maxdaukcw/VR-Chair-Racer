@@ -45,7 +45,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   reCenterTool: {fileID: 7361352681203988417}
-  ui: {fileID: 0}
 --- !u!1 &3094240912284853998
 GameObject:
   m_ObjectHideFlags: 0
@@ -90,10 +89,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75f2d4dafbf4a2d469941d8d842f5859, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  worldSpacepositionMarker: {fileID: 0}
   trackingOrigin: {fileID: 0}
   centerEye: {fileID: 0}
-  rightController: {fileID: 0}
+  leftController: {fileID: 0}
   ui: {fileID: 0}
+  chairTracker: {fileID: 0}
   fileHandler: {fileID: 1320738258631478844}
 --- !u!1 &3166698675094787190
 GameObject:
@@ -139,6 +140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d58c681da4b3d4543b1b7d30b2f4c1ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isLogEnabled: 0
 --- !u!1 &3659076259647038213
 GameObject:
   m_ObjectHideFlags: 0

@@ -27,9 +27,6 @@ public class CalibrationTool : MonoBehaviour
 
     // Internal Logic
     int state = 0;
-    Vector3 controllerOffset;
-    Quaternion controllerDirectionOffset;
-    //Vector3 controllerEulerOffset;
     float forwadValue;
     float backwardValue;
 
@@ -103,7 +100,7 @@ public class CalibrationTool : MonoBehaviour
 
     void DoCalibrationReCenter()
     {
-        reCenterTool.CalibrationReCenter(this);
+        reCenterTool.CalibrationReCenter();
         reCenterText.SetActive(false);
         leanForwardText.SetActive(true);
         leanBackwardText.SetActive(false);
