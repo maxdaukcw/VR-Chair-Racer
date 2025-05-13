@@ -455,4 +455,15 @@ public class MovementSystem : MonoBehaviour
     {
         boost = true;
     }
+
+    public void Reposition(Transform newPosition)
+    {
+        this.transform.position = newPosition.position;
+        reCenterTool.Rotate(newPosition.eulerAngles.y);
+    }
+
+    public void MPPause(bool state = true)
+    {
+        PauseMovement(state);
+    }
 }

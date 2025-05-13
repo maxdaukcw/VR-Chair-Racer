@@ -9,6 +9,7 @@ public class MainMenuManager : MonoBehaviour
     // UI Elements
     public GameObject mainMenuView;
     public GameObject highscoreView;
+    public GameObject multiplayerView;
 
     // Higscore Logic
     public FileHandler fileHandler;
@@ -17,6 +18,9 @@ public class MainMenuManager : MonoBehaviour
 
     // ReCenter Tool
     public ReCenterTool reCenterTool;
+
+    // Matchmaker
+    public Matchmaker matchmaker;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -37,7 +41,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void OnMultiplayerButtonPressed()
     {
-        SceneManager.LoadScene(5);
+        StartMultiplayer(true);
     }
 
     public void OnReCenterButtonPressed()
@@ -87,5 +91,12 @@ public class MainMenuManager : MonoBehaviour
         {
             reCenterTool.ReCenter(reCenterTool.worldSpacepositionMarker.position, reCenterTool.worldSpacepositionMarker.eulerAngles.y);
         }
+    }
+
+    public void StartMultiplayer(bool state)
+    {
+        mainMenuView.SetActive(!state);
+        multiplayerView.SetActive(state);
+        matchmaker.StartDiscovery(state);
     }
 }
