@@ -44,7 +44,8 @@ public class MultiplayerMovement : NetworkBehaviour
             movementSystem.GetComponent<Rigidbody>().useGravity = true;
         }
 
-        movementSystem.MPPause();
+        movementSystem.MPStartPause(true, true);
+        movementSystem.SetMPMatchState(true);
 
     }
 
@@ -52,5 +53,5 @@ public class MultiplayerMovement : NetworkBehaviour
     void Update()
     {
         
-    }
+    } 
 }

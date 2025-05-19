@@ -13,6 +13,9 @@ public class RaceUIHandler : MonoBehaviour
     public GameObject wrongDirectionText;
     public GameObject roundCounter;
     public TextMeshProUGUI roundCounterText;
+    public GameObject pauseScreen;
+    public GameObject mpPauseConnectText;
+    public GameObject waitingForOpponentScreen;
     float wrongDirectionTimer;
     bool showWrongDirection;
     bool suppressWrongDirection = false;
@@ -32,6 +35,9 @@ public class RaceUIHandler : MonoBehaviour
     // Logic
     public MovementSystem player;
     public bool isNotSample = true;
+
+    // Multiplayer Logic
+    public bool isMPMatch = false;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -95,12 +101,17 @@ public class RaceUIHandler : MonoBehaviour
         countdownText.gameObject.SetActive(showCountdown);
     }
 
-    public void ShowPauseText()
+    public void ShowPauseText(bool state = true, bool isMPConnect = false)
     {
-        countdownText.text = "Paused";
-        countdownText.gameObject.SetActive(true);
-        roundCounterText.gameObject.SetActive(false);
-        wrongDirectionText.gameObject.SetActive(false);
+        if (state)
+        {
+            countdownText.gameObject.SetActive(false);
+            roundCounterText.gameObject.SetActive(false);
+            wrongDirectionText.SetActive(false);
+        }
+        pauseScreen.SetActive(state);
+        mpPauseConnectText.SetActive(isMPConnect);
+        raycast.SetActive(state);
     }
 
     public void ActivateHighscoreInput()
@@ -118,11 +129,14 @@ public class RaceUIHandler : MonoBehaviour
     }
     public void OnHigscoreAccept(bool valid)
     {
-        if (isNotSample && valid && nameField.text != "")
+        valid = valid && isNotSample && nameField.text != "";
+        player.WriteHigscoreEntry(nameField.text, valid, isMPMatch);
+        if (isMPMatch)
         {
-            player.WriteHigscoreEntry(nameField.text);
+            ShowKeyboard(false);
+            highscoreInputUI.SetActive(false);
+            waitingForOpponentScreen.SetActive(true);
         }
-        SceneManager.LoadScene(1);
     }
 
     public void ShowWrongDirectionText()
@@ -145,6 +159,7 @@ public class RaceUIHandler : MonoBehaviour
         roundCounterText.text = "Round\n"+ round + "/" + maxRounds;
         roundCounter.SetActive(true);
     }
+
     void ActivateBlackScreen(bool state = true)
     {
         centerEye.gameObject.SetActive(!state);

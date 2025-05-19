@@ -2,6 +2,7 @@ using UnityEngine;
 using Mirror.Discovery;
 using Mirror;
 using kcp2k;
+using static NetworkMessages;
 
 public class Matchmaker : MonoBehaviour
 {
@@ -51,6 +52,7 @@ public class Matchmaker : MonoBehaviour
     public void ServerFound(ServerResponse info)
     {
         Connect(info);
+        SendConnectionMessage();
     }
 
     public void StartDiscovery(bool state = true)
@@ -65,7 +67,6 @@ public class Matchmaker : MonoBehaviour
             networkManager.StopClient();
         }
         isSearchingForConnections = state;
-        Debug.Log("Start Discovery" +state);
     }
     private void OnDestroy()
     {
@@ -87,5 +88,32 @@ public class Matchmaker : MonoBehaviour
     public bool IsServer()
     {
         return isServer;
+    }
+
+    public void SendConnectionMessage(bool connected = true)
+    {
+        ConnectionMessage message = new ConnectionMessage()
+        {
+            isConnected = connected
+        };
+        NetworkServer.SendToAll(message);
+    }
+    public void OnConnectionMessage(ConnectionMessage message)
+    {
+        if (message.isConnected)
+        {
+            discovery.StopDiscovery();
+        }
+    }
+
+    public void DeactivateDiscovery()
+    {
+        isSearchingForConnections = false;
+        isConnected = false;
+        isServer = false;
+        timer = 0f;
+        discovery.StopDiscovery();
+        networkManager.StopClient();
+        networkManager.StopHost();
     }
 }
