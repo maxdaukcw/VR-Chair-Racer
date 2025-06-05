@@ -63,7 +63,8 @@ public class MovementSystem : MonoBehaviour
     bool isPaused = false;
 
     // MP Logic
-    bool isMPMatch = false;
+    public bool isMPMatch = false;
+    GameObject networkManager;
     enum OpponentHighscoreStatus {none, recieved, send};
     OpponentHighscoreStatus waitingForOpponent = OpponentHighscoreStatus.none;
 
@@ -85,8 +86,11 @@ public class MovementSystem : MonoBehaviour
         this.transform.position = startPosition.position;
         reCenterTool.Rotate(startPosition.eulerAngles.y);
 
-        // Debug Pause
-        //PauseMovement();
+        // MP initialsation
+        if (isMPMatch)
+        {
+            networkManager = GameObject.Find("NetworkManager");
+        }
     }
 
     // Update is called once per frame
@@ -353,14 +357,17 @@ public class MovementSystem : MonoBehaviour
     {
         if (context.performed)
         {
-            PauseMovement();
+            if (!isMPMatch)
+            {
+                PauseMovement();
+            }
+            else
+            {
+                //SendPauseRequest(true);
+            }
             Vector3 targetPosition = capsuleCollider.position;
             float targetRotation = capsuleCollider.eulerAngles.y;
             reCenterTool.ReCenter(targetPosition, targetRotation);
-            if (isMPMatch)
-            {
-                SendMPPauseMessage(true);
-            }
         }
     }
 
@@ -368,10 +375,13 @@ public class MovementSystem : MonoBehaviour
     {
         if (context.performed)
         {
-            PauseMovement(!isPaused);
-            if (isMPMatch)
+            if (!isMPMatch)
             {
-                SendMPPauseMessage(isPaused);
+                PauseMovement(!isPaused);
+            }
+            else
+            {
+                //SendPauseRequest(!isPaused);
             }
         }
     }
@@ -459,18 +469,22 @@ public class MovementSystem : MonoBehaviour
 
     public void WriteHigscoreEntry(string name,bool valid = true, bool isMP = false)
     {
-        if (valid)
+        if (!isMP)
         {
-            string[] message = new string[4];
-            message[0] = "_";
-            message[1] = System.DateTime.Today.ToShortDateString();
-            message[2] = timer.ToString();
-            message[3] = name;
-            fileHandler.WriteHighscore(message);
+            if (valid)
+            {
+                string[] message = new string[4];
+                message[0] = "_";
+                message[1] = System.DateTime.Today.ToShortDateString();
+                message[2] = timer.ToString();
+                message[3] = name;
+                fileHandler.WriteHighscore(message);
+            }
+            ReturnToMainMenue();
         }
-        if (isMP)
+        else
         {
-            SendMPHighscore(name, valid);
+            RequestMPHighscore(name, valid);
             if (waitingForOpponent == OpponentHighscoreStatus.recieved)
             {
                 ReturnToMainMenue();
@@ -479,10 +493,6 @@ public class MovementSystem : MonoBehaviour
             {
                 waitingForOpponent = OpponentHighscoreStatus.send;
             }
-        }
-        else
-        {
-            ReturnToMainMenue();
         }
     }
 
@@ -502,45 +512,26 @@ public class MovementSystem : MonoBehaviour
         PauseMovement(state, isMPConnect);
     }
 
-    public void SetMPMatchState(bool state)
+    public void OnMPPauseOrder()//PauseOrder message)
     {
-        isMPMatch = state;
+        //PauseMovement(message.state);
+        Debug.LogError("Pause Order Recieved");
     }
 
-    private void SendMPPauseMessage(bool state = true)
+    private void RequestMPHighscore(string name, bool valid)
     {
-        PauseMessage message = new PauseMessage()
-        { 
-            state = state,
-        };
-        NetworkServer.SendToAll(message);
+        //SendHighscoreRequest(name, valid, timer);
     }
 
-    public void OnMPPauseMessage(PauseMessage message)
+    public void OnHighscoreOrder()//HighscoreOrder highscoreMessage)
     {
-        PauseMovement(message.state);
-    }
-
-    private void SendMPHighscore(string name, bool valid)
-    {
-        HighscoreMessage message = new HighscoreMessage()
-        {
-            valid = true,
-            name = name,
-            time = timer,
-        };
-        NetworkServer.SendToAll(message);
-    }
-
-    public void OnHighscoreMessage(HighscoreMessage highscoreMessage)
-    {
-        if (highscoreMessage.valid)
+        //if (highscoreMessage.valid)
         {
             string[] message = new string[4];
             message[0] = "_";
             message[1] = System.DateTime.Today.ToShortDateString();
-            message[2] = highscoreMessage.time.ToString();
-            message[3] = highscoreMessage.name;
+            //message[2] = highscoreMessage.time.ToString();
+            //message[3] = highscoreMessage.name;
             fileHandler.WriteHighscore(message);
         }
         if (waitingForOpponent == OpponentHighscoreStatus.send)
@@ -551,11 +542,12 @@ public class MovementSystem : MonoBehaviour
         {
             waitingForOpponent = OpponentHighscoreStatus.recieved;
         }
+        Debug.LogError("Highscore Order Recieved");
     }
 
     void ReturnToMainMenue()
     {
-        
         SceneManager.LoadScene(1);
+        Destroy(networkManager);
     }
 }

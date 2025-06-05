@@ -45,7 +45,6 @@ public class MultiplayerMovement : NetworkBehaviour
         }
 
         movementSystem.MPStartPause(true, true);
-        movementSystem.SetMPMatchState(true);
 
     }
 
