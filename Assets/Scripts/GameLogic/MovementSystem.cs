@@ -90,6 +90,7 @@ public class MovementSystem : MonoBehaviour
         if (isMPMatch)
         {
             networkManager = GameObject.Find("NetworkManager");
+            NetworkMessages.SetMovementSystem(this);
         }
     }
 
@@ -363,7 +364,7 @@ public class MovementSystem : MonoBehaviour
             }
             else
             {
-                //SendPauseRequest(true);
+                SendPauseRequest(true);
             }
             Vector3 targetPosition = capsuleCollider.position;
             float targetRotation = capsuleCollider.eulerAngles.y;
@@ -381,7 +382,7 @@ public class MovementSystem : MonoBehaviour
             }
             else
             {
-                //SendPauseRequest(!isPaused);
+                SendPauseRequest(!isPaused);
             }
         }
     }
@@ -512,9 +513,9 @@ public class MovementSystem : MonoBehaviour
         PauseMovement(state, isMPConnect);
     }
 
-    public void OnMPPauseOrder()//PauseOrder message)
+    public void OnMPPauseOrder(PauseOrder message)
     {
-        //PauseMovement(message.state);
+        PauseMovement(message.state);
         Debug.LogError("Pause Order Recieved");
     }
 

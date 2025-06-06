@@ -19,9 +19,11 @@ public class Matchmaker : MonoBehaviour
     {
         ushort port = (ushort)Random.Range(10000, 60000);
         networkManager.GetComponent<KcpTransport>().Port = port;
-        
-        Debug.LogAssertion(port == networkManager.GetComponent<KcpTransport>().Port);
-        Debug.LogError(port);
+        NetworkClient.OnConnectedEvent += OnConnectionEstablished;
+
+        // Register all Message Types
+        NetworkServer.RegisterHandler<PauseRequest>(OnPauseRequest);
+        NetworkClient.RegisterHandler<PauseOrder>(OnPauseOrder);
     }
 
     // Update is called once per frame
@@ -52,13 +54,12 @@ public class Matchmaker : MonoBehaviour
         Debug.Log("Matchmaker.Connect(" + info.uri + ")");
         isConnected = true;
         discovery.StopDiscovery();
+        isSearchingForConnections = false;
         networkManager.StartClient(info.uri);
     }
     public void ServerFound(ServerResponse info)
     {
         Connect(info);
-        //SendConnectionMessage();
-        Debug.LogError("Found Connection");
     }
 
     public void StartDiscovery(bool state = true)
@@ -90,6 +91,7 @@ public class Matchmaker : MonoBehaviour
             }
         }
         networkManager.StopAllCoroutines();
+        NetworkClient.OnConnectedEvent -= OnConnectionEstablished;
     }
 
     public bool IsServer()
@@ -97,20 +99,25 @@ public class Matchmaker : MonoBehaviour
         return isServer;
     }
 
-    public void SendConnectionMessage(bool connected = true)
+    public void OnConnectionEstablished()
     {
-        Debug.Log("Matchmaker.SendConnectionMessage(" + connected + ")");
-        //SendConnectionRequest(connected);
+        SendStartMessage(true);  
     }
 
-    public void OnConnectionRequest()//ConnectionRequest message)
+    public void SendStartMessage(bool connected = true)
     {
-        //if (message.isConnected)
+        Debug.LogError("Matchmaker.SendStartMessage(" + connected + ")");
+        SendStartRequest(connected);
+    }
+
+    public void OnStartRequest(StartRequest message)
+    {
+        if (message.isReady)
         {
             discovery.StopDiscovery();
         }
         //SendPauseRequest(false);
-        Debug.LogError("Connection Message Recieved");
+        Debug.LogError("Start Message Recieved");
     }
 
     public void DeactivateDiscovery()

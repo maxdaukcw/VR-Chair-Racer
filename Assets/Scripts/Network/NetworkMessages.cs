@@ -3,9 +3,11 @@ using UnityEngine;
 
 public static class NetworkMessages
 {
-    /*public struct ConnectionRequest : NetworkMessage
+    static MovementSystem movementSystem;
+
+    public struct StartRequest : NetworkMessage
     {
-        public bool isConnected;
+        public bool isReady;
     }
 
     public struct PauseRequest : NetworkMessage
@@ -32,15 +34,20 @@ public static class NetworkMessages
         public float time;
     }
 
-    public static void SendConnectionRequest(bool connected = true)
+    public static void SetMovementSystem(MovementSystem system)
     {
-        ConnectionRequest message = new ConnectionRequest()
+        movementSystem = system;
+    }
+
+    public static void SendStartRequest(bool ready = true)
+    {
+        StartRequest message = new StartRequest()
         {
-            isConnected = connected
+            isReady = ready
         };
-        Debug.Log("Message: "+message.isConnected+" ready");
+        Debug.Log("StartRequest: "+message.isReady+" ready");
         NetworkClient.Send(message);
-        Debug.LogError("Connection Request Sent");
+        Debug.LogError("Start Request Sent");
     }
 
     public static void SendPauseRequest(bool state = true)
@@ -62,16 +69,24 @@ public static class NetworkMessages
         NetworkServer.SendToAll(message);
         Debug.LogError("Pause Order Sent");
     }
-    public static void OnPauseRequest(PauseRequest request)
+    public static void OnPauseRequest(NetworkConnection conn, PauseRequest request)
     {
         SendPauseOrder(request.state);
+    }
+
+    public static void OnPauseOrder(PauseOrder message)
+    {
+        if (movementSystem != null)
+        {
+            movementSystem.OnMPPauseOrder(message);
+        }
     }
 
     public static void SendHighscoreRequest(string name, bool valid, float timer)
     {
         HighscoreRequest message = new HighscoreRequest()
         {
-            valid = true,
+            valid = valid,
             name = name,
             time = timer,
         };
@@ -94,5 +109,5 @@ public static class NetworkMessages
     public static void OnHighscoreRequest(HighscoreRequest request)
     {
         SendHighscoreOrder(request.name, request.valid, request.time);
-    }*/
+    }
 }
