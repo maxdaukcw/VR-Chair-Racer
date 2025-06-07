@@ -24,6 +24,8 @@ public class Matchmaker : MonoBehaviour
         // Register all Message Types
         NetworkServer.RegisterHandler<PauseRequest>(OnPauseRequest);
         NetworkClient.RegisterHandler<PauseOrder>(OnPauseOrder);
+        NetworkServer.RegisterHandler<HighscoreRequest>(OnHighscoreRequest);
+        NetworkClient.RegisterHandler<HighscoreOrder>(OnHighscoreOrder);
     }
 
     // Update is called once per frame

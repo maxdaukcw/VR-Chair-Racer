@@ -57,7 +57,7 @@ public static class NetworkMessages
             state = state,
         };
         NetworkClient.Send(message);
-        Debug.LogError("Pause Request Sent");
+        Debug.Log("Pause Request Sent");
     }
 
     private static void SendPauseOrder(bool state = true)
@@ -67,7 +67,7 @@ public static class NetworkMessages
             state = state,
         };
         NetworkServer.SendToAll(message);
-        Debug.LogError("Pause Order Sent");
+        Debug.Log("Pause Order Sent");
     }
     public static void OnPauseRequest(NetworkConnection conn, PauseRequest request)
     {
@@ -91,7 +91,7 @@ public static class NetworkMessages
             time = timer,
         };
         NetworkClient.Send(message);
-        Debug.LogError("Highscore Request Sent");
+        Debug.Log("Highscore Request Sent");
     }
 
     private static void SendHighscoreOrder(string name, bool valid, float timer)
@@ -103,11 +103,19 @@ public static class NetworkMessages
             time = timer,
         };
         NetworkServer.SendToAll(message);
-        Debug.LogError("Highscore Order Sent");
+        Debug.Log("Highscore Order Sent");
     }
 
-    public static void OnHighscoreRequest(HighscoreRequest request)
+    public static void OnHighscoreRequest(NetworkConnection conn, HighscoreRequest request)
     {
         SendHighscoreOrder(request.name, request.valid, request.time);
+    }
+
+    public static void OnHighscoreOrder(HighscoreOrder message)
+    {
+        if (movementSystem != null)
+        {
+            movementSystem.OnHighscoreOrder(message);
+        }
     }
 }

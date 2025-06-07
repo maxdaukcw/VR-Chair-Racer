@@ -65,7 +65,7 @@ public class MovementSystem : MonoBehaviour
     // MP Logic
     public bool isMPMatch = false;
     GameObject networkManager;
-    enum OpponentHighscoreStatus {none, recieved, send};
+    enum OpponentHighscoreStatus {none, send, recievedFirst};
     OpponentHighscoreStatus waitingForOpponent = OpponentHighscoreStatus.none;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -91,6 +91,7 @@ public class MovementSystem : MonoBehaviour
         {
             networkManager = GameObject.Find("NetworkManager");
             NetworkMessages.SetMovementSystem(this);
+            uIHandler.isMPMatch = true;
         }
     }
 
@@ -486,11 +487,7 @@ public class MovementSystem : MonoBehaviour
         else
         {
             RequestMPHighscore(name, valid);
-            if (waitingForOpponent == OpponentHighscoreStatus.recieved)
-            {
-                ReturnToMainMenue();
-            }
-            else
+            if (waitingForOpponent == OpponentHighscoreStatus.none)
             {
                 waitingForOpponent = OpponentHighscoreStatus.send;
             }
@@ -516,37 +513,37 @@ public class MovementSystem : MonoBehaviour
     public void OnMPPauseOrder(PauseOrder message)
     {
         PauseMovement(message.state);
-        Debug.LogError("Pause Order Recieved");
+        Debug.Log("Pause Order Recieved");
     }
 
     private void RequestMPHighscore(string name, bool valid)
     {
-        //SendHighscoreRequest(name, valid, timer);
+        SendHighscoreRequest(name, valid, timer);
     }
 
-    public void OnHighscoreOrder()//HighscoreOrder highscoreMessage)
+    public void OnHighscoreOrder(HighscoreOrder highscoreMessage)
     {
-        //if (highscoreMessage.valid)
+        if (highscoreMessage.valid)
         {
             string[] message = new string[4];
             message[0] = "_";
             message[1] = System.DateTime.Today.ToShortDateString();
-            //message[2] = highscoreMessage.time.ToString();
-            //message[3] = highscoreMessage.name;
+            message[2] = highscoreMessage.time.ToString();
+            message[3] = highscoreMessage.name;
             fileHandler.WriteHighscore(message);
         }
-        if (waitingForOpponent == OpponentHighscoreStatus.send)
+        if (waitingForOpponent == OpponentHighscoreStatus.recievedFirst)
         {
             ReturnToMainMenue();
         }
         else
         {
-            waitingForOpponent = OpponentHighscoreStatus.recieved;
+            waitingForOpponent = OpponentHighscoreStatus.recievedFirst;
         }
-        Debug.LogError("Highscore Order Recieved");
+        Debug.Log("Highscore Order Recieved");
     }
 
-    void ReturnToMainMenue()
+    public void ReturnToMainMenue()
     {
         SceneManager.LoadScene(1);
         Destroy(networkManager);
