@@ -9,10 +9,11 @@ public class CalibrationTool : MonoBehaviour
     public TextMeshProUGUI debugText;
     public bool showDebugText;
 
-    // Text Fields
+    // Text Fields & UI
     public GameObject reCenterText;
     public GameObject leanForwardText;
     public GameObject leanBackwardText;
+    VRUI ui;
 
     // Tracking Origin
     public Transform trackingOrigin;
@@ -35,6 +36,7 @@ public class CalibrationTool : MonoBehaviour
     {
         // Debug
         debugText.gameObject.SetActive(showDebugText);
+        ui = GameObject.FindFirstObjectByType<VRUI>();
     }
 
     // Update is called once per frame
@@ -87,6 +89,7 @@ public class CalibrationTool : MonoBehaviour
                     state = 0;
                     break;
             }
+            ui.PlayControllerButtonPressedSound();
         }
     }
 
@@ -95,6 +98,7 @@ public class CalibrationTool : MonoBehaviour
         if (context.performed)
         {
             DoCalibrationReCenter();
+            ui.PlayControllerButtonPressedSound();
         }
     }
 

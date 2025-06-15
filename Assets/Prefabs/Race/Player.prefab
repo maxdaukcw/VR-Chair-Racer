@@ -6240,7 +6240,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 5817f7c0-f2a5-45f9-a5ca-64264e0166e8
-  instanceId: 8dcbc5b3-1c0a-43da-9c86-529c510a0615
+  instanceId: bead1f78-23e3-47fc-a18e-b52df8eafb8a
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -7057,7 +7057,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 0393ca30-f2a9-4865-a40f-f9a68d01c3a9
-  instanceId: ecf2bc57-64df-4c06-8376-e88169df6af2
+  instanceId: b1e23d95-dc13-483d-9d99-6f6011b13482
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -7411,7 +7411,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: e47682b9-c270-40b1-b16d-90b627a5ce1b
-  instanceId: 16cd2104-fcbb-4560-bae1-c9ff60875739
+  instanceId: 743d8da1-a775-4eec-8839-a9e2a5d6c186
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -8217,7 +8217,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 81f55626-5fad-45e9-a1df-184f330da7ba
-  instanceId: 53b0d84c-5394-4d6f-984d-2e894581631a
+  instanceId: 592ee5ab-7ee8-4f24-8944-f8c3830b2ce7
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -13138,7 +13138,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: bc3f7b21-a55c-4cf7-b9c6-78d4341573a4
-  instanceId: ecca9ef7-4cbb-467f-aa4b-c2e186ba20bf
+  instanceId: 871993b7-0039-45aa-9760-ef60fcdc8ac6
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -13434,7 +13434,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 8b26b298-7bf4-490e-b245-a039c0184303
-  instanceId: cf9f23ff-2ab0-49fc-a7a6-e94ad06fafc0
+  instanceId: 3f2450c2-430b-4820-af09-9573e146dcd5
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -14001,7 +14001,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 8b26b298-7bf4-490e-b245-a039c0184303
-  instanceId: 9452dc60-739a-4f69-a66a-2c1574c09b2a
+  instanceId: e7bad039-8f3d-42a2-9508-a3db9e09c3a7
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -15356,7 +15356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: 5817f7c0-f2a5-45f9-a5ca-64264e0166e8
-  instanceId: b2d860ff-7b8d-4d0a-b12b-a9b846af9376
+  instanceId: e9cea0cb-200c-4f56-b3be-e0d8852a5396
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -15996,6 +15996,7 @@ GameObject:
   - component: {fileID: 6115730246702647438}
   - component: {fileID: 7297165068190556595}
   - component: {fileID: 257005443502649170}
+  - component: {fileID: 7997747950898214783}
   m_Layer: 10
   m_Name: UI
   m_TagString: Untagged
@@ -16067,6 +16068,105 @@ MonoBehaviour:
   adjustMargin: 40
   adjustSpeed: 100
   hasAdjustableHight: 1
+  audioClips:
+  - {fileID: 8300000, guid: 4e213a867c741e04d90d88ba52aa9e69, type: 3}
+--- !u!82 &7997747950898214783
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8127518744014907155}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.5
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8230774425539937027
 GameObject:
   m_ObjectHideFlags: 0
@@ -16648,6 +16748,7 @@ GameObject:
   - component: {fileID: 509636914180852593}
   - component: {fileID: 4127021151375277267}
   - component: {fileID: 1418962145316006153}
+  - component: {fileID: 5855521569543768190}
   m_Layer: 0
   m_Name: MovementSystem
   m_TagString: Untagged
@@ -16739,6 +16840,7 @@ MonoBehaviour:
   startPosition: {fileID: 3424972291611748453}
   reCenterTool: {fileID: 6033971190165889762}
   uIHandler: {fileID: 7297165068190556595}
+  maxVolume: 1
 --- !u!114 &1418962145316006153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16877,6 +16979,103 @@ MonoBehaviour:
   m_DefaultActionMap: Custom
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!82 &5855521569543768190
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8596553776601281136}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: 660790bb19a97eb4581a05d90c81f369, type: 3}
+  m_Resource: {fileID: 8300000, guid: 660790bb19a97eb4581a05d90c81f369, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8602971986178363999
 GameObject:
   m_ObjectHideFlags: 0
@@ -17387,7 +17586,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockId: bc3f7b21-a55c-4cf7-b9c6-78d4341573a4
-  instanceId: 662a9919-3605-46cb-bf40-7e44b5727d8f
+  instanceId: 389a9129-1011-4dbf-9eb9-b863cc8700a8
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 

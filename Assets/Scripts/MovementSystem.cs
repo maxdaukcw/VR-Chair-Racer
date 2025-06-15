@@ -59,6 +59,10 @@ public class MovementSystem : MonoBehaviour
     // Pause Logic
     bool isPaused = false;
 
+    // Wind Audio Handling
+    AudioSource audioSource;
+    public float maxVolume = 1f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -72,6 +76,10 @@ public class MovementSystem : MonoBehaviour
             backwardPosition = bvalue;
         }
         countdown = countdownValue;
+
+        // Get Audio Source and Adjust maxVolume
+        audioSource = GetComponent<AudioSource>();
+        maxVolume = Mathf.Clamp01(maxVolume);
     }
 
     // Update is called once per frame
@@ -87,6 +95,7 @@ public class MovementSystem : MonoBehaviour
                 isCountdownGracePeriod = true;
                 countdown = 1f; // Used to show "Go!" for one second after Countdown
                 chairRigidBody.useGravity = true;
+                ActivateAudio();
             }
         }
         else
@@ -164,6 +173,10 @@ public class MovementSystem : MonoBehaviour
                 speed += boostValue;
                 boost = false;
             }
+
+            // Adjust Audio Volume to Speed
+            float audioVolume = Mathf.Clamp01(speed / maxSpeed) * maxVolume;
+            audioSource.volume = audioVolume;
 
             // Get direction
             Vector3 direction = reCenterTool.GetChairTrackerForward();
@@ -362,6 +375,7 @@ public class MovementSystem : MonoBehaviour
             chairRigidBody.useGravity = false;
             isOngoingRace = false;
             isMoving = false;
+            ActivateAudio(false);
             uIHandler.ShowPauseText();
         }
         else
@@ -376,6 +390,7 @@ public class MovementSystem : MonoBehaviour
     {
         isMoving = false;
         isOngoingRace = false;
+        ActivateAudio(false);
         uIHandler.ActivateHighscoreInput();
     }
 
@@ -447,5 +462,17 @@ public class MovementSystem : MonoBehaviour
     public void AddBoost()
     {
         boost = true;
+    }
+
+    void ActivateAudio(bool state = true)
+    {
+        if (state)
+        {
+            audioSource.Play();
+        }
+        else
+        {
+            audioSource.Stop();
+        }
     }
 }

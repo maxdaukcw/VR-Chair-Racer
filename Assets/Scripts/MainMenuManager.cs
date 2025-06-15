@@ -9,6 +9,7 @@ public class MainMenuManager : MonoBehaviour
     // UI Elements
     public GameObject mainMenuView;
     public GameObject highscoreView;
+    VRUI ui;
 
     // Higscore Logic
     public FileHandler fileHandler;
@@ -22,6 +23,7 @@ public class MainMenuManager : MonoBehaviour
     void Start()
     {
         LoadHighscores();
+        ui = GameObject.FindFirstObjectByType<VRUI>();
     }
 
     // Update is called once per frame
@@ -32,6 +34,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void OnSinglePlayerButtonPressed()
     {
+        ui.PlayButtonClickSound();
         SceneManager.LoadScene(2);
     }
 
@@ -42,16 +45,19 @@ public class MainMenuManager : MonoBehaviour
 
     public void OnReCenterButtonPressed()
     {
+        ui.PlayButtonClickSound();
         SceneManager.LoadScene(0);
     }
     public void OnHighscoreButtonPressed()
     {
+        ui.PlayButtonClickSound();
         mainMenuView.SetActive(false);
         highscoreView.SetActive(true);
     }
 
     public void OnBackButtonPressed()
     {
+        ui.PlayButtonClickSound();
         highscoreView.SetActive(false);
         mainMenuView.SetActive(true);
     }
@@ -73,11 +79,13 @@ public class MainMenuManager : MonoBehaviour
 
     public void OnSampleButtonPressed()
     {
+        ui.PlayButtonClickSound();
         SceneManager.LoadScene(3);
     }
 
     public void OnTrackingTestButtonPressed()
     {
+        ui.PlayButtonClickSound();
         SceneManager.LoadScene(4);
     }
 
@@ -86,6 +94,7 @@ public class MainMenuManager : MonoBehaviour
         if (context.performed)
         {
             reCenterTool.ReCenter(reCenterTool.worldSpacepositionMarker.position, reCenterTool.worldSpacepositionMarker.eulerAngles.y);
+            ui.PlayControllerButtonPressedSound();
         }
     }
 }
