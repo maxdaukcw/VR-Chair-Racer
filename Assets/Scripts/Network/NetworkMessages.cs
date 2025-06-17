@@ -4,6 +4,9 @@ using UnityEngine;
 public static class NetworkMessages
 {
     static MovementSystem movementSystem;
+    static Matchmaker matchmaker;
+    static MultiplayerAcceleratorSync acceleratorSync;
+    public enum AcceleratorComponentState {turnedOff, deactivated, partial, activated}; // turnedOff means that the Game Object itself is deactivated
 
     public struct StartRequest : NetworkMessage
     {
@@ -34,9 +37,33 @@ public static class NetworkMessages
         public float time;
     }
 
+    public struct AcceleratorStateRequest : NetworkMessage
+    {
+        public int index;
+        public AcceleratorComponentState headBoxState;
+        public AcceleratorComponentState handBoxState;
+    }
+
+    public struct AcceleratorStateOrder : NetworkMessage
+    {
+        public int index;
+        public AcceleratorComponentState headBoxState;
+        public AcceleratorComponentState handBoxState;
+    }
+
     public static void SetMovementSystem(MovementSystem system)
     {
         movementSystem = system;
+    }
+
+    public static void SetMatchmaker(Matchmaker mm)
+    {
+        matchmaker = mm;
+    }
+
+    public static void SetAcceleratorSync(MultiplayerAcceleratorSync sync)
+    {
+        acceleratorSync = sync;
     }
 
     public static void SendStartRequest(bool ready = true)
@@ -45,9 +72,20 @@ public static class NetworkMessages
         {
             isReady = ready
         };
-        Debug.Log("StartRequest: "+message.isReady+" ready");
+        Debug.Log("StartRequest: "+message.isReady+" Sent");
         NetworkClient.Send(message);
-        Debug.LogError("Start Request Sent");
+    }
+
+    public static void OnStartRequest(NetworkConnection conn, StartRequest message)
+    {
+        if (message.isReady)
+        {
+            if (matchmaker != null)
+            {
+                matchmaker.StartMPMatch();
+            }
+            SendPauseOrder(false);
+        }
     }
 
     public static void SendPauseRequest(bool state = true)
@@ -117,5 +155,39 @@ public static class NetworkMessages
         {
             movementSystem.OnHighscoreOrder(message);
         }
+    }
+
+    public static void SendAcceleratorStateRequest(int index, AcceleratorComponentState headBoxState, AcceleratorComponentState handBoxState)
+    {
+        AcceleratorStateRequest message = new AcceleratorStateRequest()
+        {
+            index = index,
+            headBoxState = headBoxState,
+            handBoxState = handBoxState
+        };
+        NetworkClient.Send(message);
+        Debug.Log("Accelerator Request Sent");
+    }
+
+    public static void SendAcceleratorStateOrder(int index, AcceleratorComponentState headBoxState, AcceleratorComponentState handBoxState)
+    {
+        AcceleratorStateOrder message = new AcceleratorStateOrder()
+        {
+            index = index,
+            headBoxState = headBoxState,
+            handBoxState = handBoxState
+        };
+        NetworkServer.SendToAll(message);
+        Debug.Log("Accelerator Order Sent");
+    }
+
+    public static void OnAcceleratorStateRequest(NetworkConnection conn, AcceleratorStateRequest request)
+    {
+        SendAcceleratorStateOrder(request.index, request.headBoxState, request.handBoxState);
+    }
+
+    public static void OnAcceleratorStateOrder(AcceleratorStateOrder order)
+    {
+        acceleratorSync.OnAcceleratorOrder(order);
     }
 }

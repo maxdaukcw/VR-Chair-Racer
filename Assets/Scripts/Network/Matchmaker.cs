@@ -19,13 +19,18 @@ public class Matchmaker : MonoBehaviour
     {
         ushort port = (ushort)Random.Range(10000, 60000);
         networkManager.GetComponent<KcpTransport>().Port = port;
-        NetworkClient.OnConnectedEvent += OnConnectionEstablished;
 
         // Register all Message Types
+        NetworkServer.RegisterHandler<StartRequest>(OnStartRequest);
         NetworkServer.RegisterHandler<PauseRequest>(OnPauseRequest);
         NetworkClient.RegisterHandler<PauseOrder>(OnPauseOrder);
         NetworkServer.RegisterHandler<HighscoreRequest>(OnHighscoreRequest);
         NetworkClient.RegisterHandler<HighscoreOrder>(OnHighscoreOrder);
+        NetworkServer.RegisterHandler<AcceleratorStateRequest>(OnAcceleratorStateRequest);
+        NetworkClient.RegisterHandler<AcceleratorStateOrder>(OnAcceleratorStateOrder);
+
+        // Register Matchmaker at NetworkMessages
+        NetworkMessages.SetMatchmaker(this);
     }
 
     // Update is called once per frame
@@ -72,8 +77,7 @@ public class Matchmaker : MonoBehaviour
         }
         else
         {
-            discovery.StopDiscovery();
-            networkManager.StopClient();
+            DeactivateDiscovery();
         }
         isSearchingForConnections = state;
         Debug.Log("Matchmaker.StartDiscovery(" + state + ")");
@@ -93,38 +97,22 @@ public class Matchmaker : MonoBehaviour
             }
         }
         networkManager.StopAllCoroutines();
-        NetworkClient.OnConnectedEvent -= OnConnectionEstablished;
     }
 
     public bool IsServer()
     {
         return isServer;
     }
-
-    public void OnConnectionEstablished()
+   
+    public void StartMPMatch()
     {
-        SendStartMessage(true);  
-    }
-
-    public void SendStartMessage(bool connected = true)
-    {
-        Debug.LogError("Matchmaker.SendStartMessage(" + connected + ")");
-        SendStartRequest(connected);
-    }
-
-    public void OnStartRequest(StartRequest message)
-    {
-        if (message.isReady)
-        {
-            discovery.StopDiscovery();
-        }
-        //SendPauseRequest(false);
-        Debug.LogError("Start Message Recieved");
+        GameObject.FindFirstObjectByType<ConnectionListener>().DeactivateConnectionListener();
+        discovery.StopDiscovery();
+        Debug.Log("Start Message Recieved");
     }
 
     public void DeactivateDiscovery()
     {
-        isSearchingForConnections = false;
         isConnected = false;
         isServer = false;
         timer = 0f;

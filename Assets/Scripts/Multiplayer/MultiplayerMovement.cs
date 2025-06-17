@@ -1,6 +1,6 @@
 using Mirror;
-using Unity.VisualScripting;
 using UnityEngine;
+using static NetworkMessages;
 
 public class MultiplayerMovement : NetworkBehaviour
 {
@@ -41,11 +41,10 @@ public class MultiplayerMovement : NetworkBehaviour
             {
                 movementSystem.rayOrigins[i] = this.transform.GetChild(i);
             }
-            movementSystem.GetComponent<Rigidbody>().useGravity = true;
+
+            // Activate ConnectionListener
+            GameObject.FindFirstObjectByType<ConnectionListener>().isListening = true;
         }
-
-        movementSystem.MPStartPause(true, true);
-
     }
 
     // Update is called once per frame

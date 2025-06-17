@@ -1,4 +1,5 @@
 using UnityEngine;
+using static NetworkMessages;
 
 public class Accelerator : MonoBehaviour
 {
@@ -28,6 +29,10 @@ public class Accelerator : MonoBehaviour
     bool isActivatedHandBox = false;
     bool isCooldown = false;
     float timer = 5f;
+
+    // Multiplayer Logic
+    bool isMPMatch = false;
+    int mpIndex;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -52,11 +57,18 @@ public class Accelerator : MonoBehaviour
             timer -= Time.fixedDeltaTime;
             if (timer <= 0f)
             {
+                if (!isMPMatch)
+                {
+                    headBox.gameObject.SetActive(true);
+                    handBox.gameObject.SetActive(true);
+                    line.gameObject.SetActive(true);
+                }
+                else
+                {
+                    BroadcastAcceleratorState(AcceleratorComponentState.deactivated, AcceleratorComponentState.deactivated);
+                }
                 timer = 5f;
                 isCooldown = false;
-                headBox.gameObject.SetActive(true);
-                handBox.gameObject.SetActive(true);
-                line.gameObject.SetActive(true);
             }
         }
     }
@@ -101,36 +113,83 @@ public class Accelerator : MonoBehaviour
 
     void IsActivated(MovementSystem player)
     {
-        if (isActivatedHeadBox == isActivatedHandBox)
+        if (!isMPMatch)
         {
-            if (isActivatedHeadBox)
+            if (isActivatedHeadBox == isActivatedHandBox)
             {
-                headBox.material = activatedHeadMaterial;
-                handBox.material = activatedHandMaterial;
-                line.material = activatedLineMaterial;
-                player.AddBoost();
+                if (isActivatedHeadBox)
+                {
+                    headBox.material = activatedHeadMaterial;
+                    handBox.material = activatedHandMaterial;
+                    line.material = activatedLineMaterial;
+                    player.AddBoost();
+                }
+                else
+                {
+                    headBox.material = deactivatedHeadMaterial;
+                    handBox.material = deactivatedHandMaterial;
+                    line.material = deactivatedLineMaterial;
+                }
             }
             else
             {
-                headBox.material = deactivatedHeadMaterial;
-                handBox.material = deactivatedHandMaterial;
-                line.material = deactivatedLineMaterial;
+                if (isActivatedHeadBox)
+                {
+                    headBox.material = activatedHeadMaterial;
+                    handBox.material = partialActivatedHandMaterial;
+                    line.material = partialActivatedLineMaterial;
+                }
+                else
+                {
+                    headBox.material = partialActivatedHeadMaterial;
+                    handBox.material = activatedHandMaterial;
+                    line.material = partialActivatedLineMaterial;
+                }
+            }
+            if (player == null)
+            {
+                headBox.gameObject.SetActive(false);
+                handBox.gameObject.SetActive(false);
+                line.gameObject.SetActive(false);
             }
         }
         else
         {
-            if (isActivatedHeadBox)
+            AcceleratorComponentState headBoxState;
+            AcceleratorComponentState handBoxState;
+            if (isActivatedHeadBox == isActivatedHandBox)
             {
-                headBox.material = activatedHeadMaterial;
-                handBox.material = partialActivatedHandMaterial;
-                line.material = partialActivatedLineMaterial;
+                if (isActivatedHeadBox)
+                {
+                    headBoxState = AcceleratorComponentState.activated;
+                    handBoxState = AcceleratorComponentState.activated;
+                    player.AddBoost();
+                }
+                else
+                {
+                    headBoxState = AcceleratorComponentState.deactivated;
+                    handBoxState = AcceleratorComponentState.deactivated;
+                }
             }
             else
             {
-                headBox.material = partialActivatedHeadMaterial;
-                handBox.material = activatedHandMaterial;
-                line.material = partialActivatedLineMaterial;
+                if (isActivatedHeadBox)
+                {
+                    headBoxState = AcceleratorComponentState.activated;
+                    handBoxState = AcceleratorComponentState.partial;
+                }
+                else
+                {
+                    headBoxState = AcceleratorComponentState.partial;
+                    handBoxState = AcceleratorComponentState.activated;
+                }
             }
+            if (player == null)
+            {
+                headBoxState = AcceleratorComponentState.turnedOff;
+                handBoxState = AcceleratorComponentState.turnedOff;
+            }
+            BroadcastAcceleratorState(headBoxState, handBoxState);
         }
     }
 
@@ -140,9 +199,6 @@ public class Accelerator : MonoBehaviour
         isActivatedHeadBox = false;
         isActivatedHandBox = false;
         IsActivated(null);
-        headBox.gameObject.SetActive(false);
-        handBox.gameObject.SetActive(false);
-        line.gameObject.SetActive(false);
     }
 
     void CheckSpawnConfiguration()
@@ -177,6 +233,80 @@ public class Accelerator : MonoBehaviour
             {
                 handPosition = spawnpositions.Length - 2;
             }
+        }
+    }
+
+    public void RegisterAcceleratorForMP(int index)
+    {
+        isMPMatch = true;
+        mpIndex = index;
+    }
+
+    public void BroadcastAcceleratorState(AcceleratorComponentState headBoxState, AcceleratorComponentState handBoxState)
+    {
+        SendAcceleratorStateRequest(mpIndex, headBoxState, handBoxState);
+    }
+
+    public void ApplyAcceleratorComponentStates(AcceleratorComponentState headBoxState, AcceleratorComponentState handBoxState)
+    {
+        headBox.gameObject.SetActive(true);
+        handBox.gameObject.SetActive(true);
+        line.gameObject.SetActive(true);
+        switch (headBoxState)
+        {
+            case AcceleratorComponentState.turnedOff:
+                headBox.gameObject.SetActive(false);
+                break;
+            case AcceleratorComponentState.deactivated:
+                headBox.material = deactivatedHeadMaterial;
+                break;
+            case AcceleratorComponentState.partial:
+                headBox.material = partialActivatedHeadMaterial;
+                break;
+            case AcceleratorComponentState.activated:
+                headBox.material = activatedHeadMaterial;
+                break;
+            default:
+                break;
+        }
+        switch (handBoxState)
+        {
+            case AcceleratorComponentState.turnedOff:
+                handBox.gameObject.SetActive(false);
+                break;
+            case AcceleratorComponentState.deactivated:
+                handBox.material = deactivatedHandMaterial;
+                break;
+            case AcceleratorComponentState.partial:
+                handBox.material = partialActivatedHandMaterial;
+                break;
+            case AcceleratorComponentState.activated:
+                handBox.material = activatedHandMaterial;
+                break;
+            default:
+                break;
+        }
+        if (headBoxState == handBoxState)
+        {
+            if (headBoxState == AcceleratorComponentState.activated)
+            {
+                line.material = activatedLineMaterial;
+            }
+            else
+            {
+                if (headBoxState == AcceleratorComponentState.deactivated)
+                {
+                    line.material = deactivatedLineMaterial;
+                }
+                else
+                {
+                    line.gameObject.SetActive(false);
+                }
+            }
+        }
+        else
+        {
+            line.material = partialActivatedLineMaterial;
         }
     }
 }

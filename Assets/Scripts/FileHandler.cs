@@ -190,7 +190,10 @@ public class FileHandler : MonoBehaviour
             string date = highscoreReader.ReadLine();
             float time = float.Parse(highscoreReader.ReadLine());
             string name = highscoreReader.ReadLine();
-            highscoreEntries.Add(time, (name, date));
+            if (!highscoreEntries.ContainsKey(time))
+            {
+                highscoreEntries.Add(time, (name, date));
+            }
         }
         highscoreReader.Close();
         return highscoreEntries;

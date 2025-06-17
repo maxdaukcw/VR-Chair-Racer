@@ -92,6 +92,7 @@ public class MovementSystem : MonoBehaviour
             networkManager = GameObject.Find("NetworkManager");
             NetworkMessages.SetMovementSystem(this);
             uIHandler.isMPMatch = true;
+            PauseMovement(true, true);
         }
     }
 
@@ -482,7 +483,7 @@ public class MovementSystem : MonoBehaviour
                 message[3] = name;
                 fileHandler.WriteHighscore(message);
             }
-            ReturnToMainMenue();
+            ReturnToMainMenu();
         }
         else
         {
@@ -502,18 +503,13 @@ public class MovementSystem : MonoBehaviour
     public void Reposition(Transform newPosition)
     {
         this.transform.position = newPosition.position;
-        reCenterTool.Rotate(newPosition.eulerAngles.y);
-    }
-
-    public void MPStartPause(bool state = true, bool isMPConnect = false)
-    {
-        PauseMovement(state, isMPConnect);
+        Debug.LogError("Movement System Repositioned");
     }
 
     public void OnMPPauseOrder(PauseOrder message)
     {
         PauseMovement(message.state);
-        Debug.Log("Pause Order Recieved");
+        Debug.Log("Pause Order Recieved, State: " + message.state);
     }
 
     private void RequestMPHighscore(string name, bool valid)
@@ -534,7 +530,7 @@ public class MovementSystem : MonoBehaviour
         }
         if (waitingForOpponent == OpponentHighscoreStatus.recievedFirst)
         {
-            ReturnToMainMenue();
+            ReturnToMainMenu();
         }
         else
         {
@@ -543,7 +539,7 @@ public class MovementSystem : MonoBehaviour
         Debug.Log("Highscore Order Recieved");
     }
 
-    public void ReturnToMainMenue()
+    public void ReturnToMainMenu()
     {
         SceneManager.LoadScene(1);
         Destroy(networkManager);
