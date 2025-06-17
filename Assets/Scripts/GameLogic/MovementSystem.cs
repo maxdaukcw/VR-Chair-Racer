@@ -88,9 +88,10 @@ public class MovementSystem : MonoBehaviour
         // Get Audio Source and Adjust maxVolume
         audioSource = GetComponent<AudioSource>();
         maxVolume = Mathf.Clamp01(maxVolume);
+        
         // Position at StartPosition
-        this.transform.position = startPosition.position;
-        reCenterTool.Rotate(startPosition.eulerAngles.y);
+        /*this.transform.position = startPosition.position;
+        reCenterTool.Rotate(startPosition.eulerAngles.y);*/
 
         // MP initialsation
         if (isMPMatch)
