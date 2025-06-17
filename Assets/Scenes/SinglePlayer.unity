@@ -162,9 +162,45 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 777490857094392736, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 777490857094392736, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 777490857094392736, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 819214433340053012, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 819214433340053012, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 819214433340053012, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1850501035847602045, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949644602852369899, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949644602852369899, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2949644602852369899, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3021387904997981227, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
       propertyPath: checkpoints.Array.size

@@ -3,12 +3,14 @@ using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine.InputSystem;
+using Meta.WitAi;
 
 public class MainMenuManager : MonoBehaviour
 {
     // UI Elements
     public GameObject mainMenuView;
     public GameObject highscoreView;
+    public GameObject multiplayerView;
     VRUI ui;
 
     // Higscore Logic
@@ -18,12 +20,18 @@ public class MainMenuManager : MonoBehaviour
 
     // ReCenter Tool
     public ReCenterTool reCenterTool;
+
+    // Matchmaking
+    private GameObject networkManager;
+    private Matchmaker matchmaker;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         LoadHighscores();
         ui = GameObject.FindFirstObjectByType<VRUI>();
+        matchmaker = FindAnyObjectByType<Matchmaker>().GetComponent<Matchmaker>();
+        networkManager = matchmaker.gameObject;
     }
 
     // Update is called once per frame
@@ -36,17 +44,20 @@ public class MainMenuManager : MonoBehaviour
     {
         ui.PlayButtonClickSound();
         SceneManager.LoadScene(2);
+        Destroy(networkManager);
     }
 
     public void OnMultiplayerButtonPressed()
     {
-
+        Debug.Log("OnMultiplayerButtonPressed()");
+        StartMultiplayer(true);
     }
 
     public void OnReCenterButtonPressed()
     {
         ui.PlayButtonClickSound();
         SceneManager.LoadScene(0);
+        Destroy(networkManager);
     }
     public void OnHighscoreButtonPressed()
     {
@@ -81,12 +92,14 @@ public class MainMenuManager : MonoBehaviour
     {
         ui.PlayButtonClickSound();
         SceneManager.LoadScene(3);
+        Destroy(networkManager);
     }
 
     public void OnTrackingTestButtonPressed()
     {
         ui.PlayButtonClickSound();
         SceneManager.LoadScene(4);
+        Destroy(networkManager);
     }
 
     public void OnReCenterInput(InputAction.CallbackContext context)
@@ -96,5 +109,17 @@ public class MainMenuManager : MonoBehaviour
             reCenterTool.ReCenter(reCenterTool.worldSpacepositionMarker.position, reCenterTool.worldSpacepositionMarker.eulerAngles.y);
             ui.PlayControllerButtonPressedSound();
         }
+    }
+
+    public void OnQuitButtonPressed()
+    {
+        Application.Quit();
+    }
+    public void StartMultiplayer(bool state)
+    {
+        Debug.Log("StartMultiplayer(" + state + ")"); 
+        mainMenuView.SetActive(!state);
+        multiplayerView.SetActive(state);
+        matchmaker.StartDiscovery(state);
     }
 }
