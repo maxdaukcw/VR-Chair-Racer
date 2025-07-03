@@ -50,6 +50,7 @@ public class MainMenuManager : MonoBehaviour
     public void OnMultiplayerButtonPressed()
     {
         Debug.Log("OnMultiplayerButtonPressed()");
+        ui.PlayButtonClickSound();
         StartMultiplayer(true);
     }
 
@@ -113,6 +114,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void OnQuitButtonPressed()
     {
+        ui.PlayButtonClickSound();
         Application.Quit();
     }
     public void StartMultiplayer(bool state)

@@ -191,7 +191,7 @@ public class MovementSystem : MonoBehaviour
             // Include Boost in Speed
             if (boost)
             {
-                speed += boostValue;
+                speed = boostValue;
                 boost = false;
             }
 

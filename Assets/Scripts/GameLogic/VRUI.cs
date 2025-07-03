@@ -75,7 +75,7 @@ public class VRUI : MonoBehaviour
 
     void SelectAndPlayAudioClip(int index)
     {
-        if ( (audioClips.Length < index) && (audioClips[index] != null))
+        if ( (index < audioClips.Length) && (audioClips[index] != null))
         {
             audioSource.clip = audioClips[index];
         }
