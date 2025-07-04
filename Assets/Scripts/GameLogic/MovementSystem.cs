@@ -70,6 +70,7 @@ public class MovementSystem : MonoBehaviour
     GameObject networkManager;
     enum OpponentHighscoreStatus {none, send, recievedFirst};
     OpponentHighscoreStatus waitingForOpponent = OpponentHighscoreStatus.none;
+    public bool isMPPauseLocked = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -378,7 +379,10 @@ public class MovementSystem : MonoBehaviour
             }
             else
             {
-                SendPauseRequest(true);
+                if (!isMPPauseLocked)
+                {
+                    SendPauseRequest(true);
+                }
             }
             Vector3 targetPosition = capsuleCollider.position;
             float targetRotation = capsuleCollider.eulerAngles.y;
@@ -396,7 +400,10 @@ public class MovementSystem : MonoBehaviour
             }
             else
             {
-                SendPauseRequest(!isPaused);
+                if (!isMPPauseLocked)
+                {
+                    SendPauseRequest(!isPaused);
+                }
             }
         }
     }
@@ -535,6 +542,7 @@ public class MovementSystem : MonoBehaviour
 
     public void OnMPPauseOrder(PauseOrder message)
     {
+        isMPPauseLocked = false;
         PauseMovement(message.state);
         Debug.Log("Pause Order Recieved, State: " + message.state);
     }

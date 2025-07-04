@@ -84,7 +84,7 @@ public static class NetworkMessages
             {
                 matchmaker.StartMPMatch();
             }
-            SendPauseOrder(false);
+            SendPauseOrder(true);
         }
     }
 
@@ -136,7 +136,7 @@ public static class NetworkMessages
     {
         HighscoreOrder message = new HighscoreOrder()
         {
-            valid = true,
+            valid = valid,
             name = name,
             time = timer,
         };

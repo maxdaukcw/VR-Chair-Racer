@@ -298,6 +298,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4127021151375277267, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: isMPPauseLocked
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4127021151375277267, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
       propertyPath: checkpoints.Array.size
       value: 10
       objectReference: {fileID: 0}
