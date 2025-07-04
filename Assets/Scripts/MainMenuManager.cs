@@ -11,7 +11,6 @@ public class MainMenuManager : MonoBehaviour
     public GameObject mainMenuView;
     public GameObject highscoreView;
     public GameObject multiplayerView;
-    VRUI ui;
 
     // Higscore Logic
     public FileHandler fileHandler;
@@ -29,7 +28,6 @@ public class MainMenuManager : MonoBehaviour
     void Start()
     {
         LoadHighscores();
-        ui = GameObject.FindFirstObjectByType<VRUI>();
         matchmaker = FindAnyObjectByType<Matchmaker>().GetComponent<Matchmaker>();
         networkManager = matchmaker.gameObject;
     }
@@ -42,7 +40,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void OnSinglePlayerButtonPressed()
     {
-        ui.PlayButtonClickSound();
+        AudioManager.PlayButtonClickSound();
         SceneManager.LoadScene(2);
         Destroy(networkManager);
     }
@@ -50,26 +48,26 @@ public class MainMenuManager : MonoBehaviour
     public void OnMultiplayerButtonPressed()
     {
         Debug.Log("OnMultiplayerButtonPressed()");
-        ui.PlayButtonClickSound();
+        AudioManager.PlayButtonClickSound();
         StartMultiplayer(true);
     }
 
     public void OnReCenterButtonPressed()
     {
-        ui.PlayButtonClickSound();
+        AudioManager.PlayButtonClickSound();
         SceneManager.LoadScene(0);
         Destroy(networkManager);
     }
     public void OnHighscoreButtonPressed()
     {
-        ui.PlayButtonClickSound();
+        AudioManager.PlayButtonClickSound();
         mainMenuView.SetActive(false);
         highscoreView.SetActive(true);
     }
 
     public void OnBackButtonPressed()
     {
-        ui.PlayButtonClickSound();
+        AudioManager.PlayButtonClickSound();
         highscoreView.SetActive(false);
         mainMenuView.SetActive(true);
     }
@@ -91,14 +89,14 @@ public class MainMenuManager : MonoBehaviour
 
     public void OnSampleButtonPressed()
     {
-        ui.PlayButtonClickSound();
+        AudioManager.PlayButtonClickSound();
         SceneManager.LoadScene(3);
         Destroy(networkManager);
     }
 
     public void OnTrackingTestButtonPressed()
     {
-        ui.PlayButtonClickSound();
+        AudioManager.PlayButtonClickSound();
         SceneManager.LoadScene(4);
         Destroy(networkManager);
     }
@@ -108,13 +106,13 @@ public class MainMenuManager : MonoBehaviour
         if (context.performed)
         {
             reCenterTool.ReCenter(reCenterTool.worldSpacepositionMarker.position, reCenterTool.worldSpacepositionMarker.eulerAngles.y);
-            ui.PlayControllerButtonPressedSound();
+            AudioManager.PlayControllerButtonPressedSound();
         }
     }
 
     public void OnQuitButtonPressed()
     {
-        ui.PlayButtonClickSound();
+        AudioManager.PlayButtonClickSound();
         Application.Quit();
     }
     public void StartMultiplayer(bool state)

@@ -12,16 +12,11 @@ public class VRUI : MonoBehaviour
     public float adjustSpeed = 10f;
     public bool hasAdjustableHight = true;
     bool isInFocus = true;
-
-    // Audio Logic
-    public AudioClip[] audioClips; // 0: default, 1: UIButton, 2: KeyboardKey, 3:ControllerButton
-    AudioSource audioSource;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         canvas.transform.localPosition = new(0, hight, distance);
-        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -71,32 +66,5 @@ public class VRUI : MonoBehaviour
             canvas.transform.localPosition = new(0, fileHandler.GetUIHight(), distance);
         }
         rotationPoint.SetLocalPositionAndRotation(new(0, 0, 0), Quaternion.Euler(0, centerEye.transform.eulerAngles.y, 0));
-    }
-
-    void SelectAndPlayAudioClip(int index)
-    {
-        if ( (index < audioClips.Length) && (audioClips[index] != null))
-        {
-            audioSource.clip = audioClips[index];
-        }
-        else
-        {
-            audioSource.clip = audioClips[0];
-        }
-        audioSource.Play();
-    }
-    public void PlayButtonClickSound()
-    {
-        SelectAndPlayAudioClip(1);
-    }
-
-    public void PlayKeyboardClickSound()
-    {
-        SelectAndPlayAudioClip(2);
-    }
-
-    public void PlayControllerButtonPressedSound()
-    {
-        SelectAndPlayAudioClip(3);
     }
 }

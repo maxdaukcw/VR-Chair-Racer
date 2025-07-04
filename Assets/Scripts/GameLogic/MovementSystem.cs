@@ -411,7 +411,6 @@ public class MovementSystem : MonoBehaviour
             isOngoingRace = false;
             isMoving = false;
             ActivateAudio(false);
-            uIHandler.ShowPauseText();
         }
         else
         {
@@ -419,6 +418,8 @@ public class MovementSystem : MonoBehaviour
             isOngoingRace = true;
             countdown = 3f;
         }
+
+        AudioManager.PlayControllerButtonPressedSound();
         uIHandler.ShowPauseText(state, isMPConnect);
     }
 

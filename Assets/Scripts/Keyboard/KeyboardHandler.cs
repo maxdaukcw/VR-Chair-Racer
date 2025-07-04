@@ -25,14 +25,10 @@ public class KeyboardHandler : MonoBehaviour
     public TextMeshProUGUI textField;
     public RaceUIHandler raceUIHandler;
 
-    // Sound Logic
-    VRUI ui;
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         InitializeKeyboard();
-        ui = GameObject.FindFirstObjectByType<VRUI>();
     }
 
     // Update is called once per frame
@@ -51,7 +47,7 @@ public class KeyboardHandler : MonoBehaviour
         }
         else
         {
-            ui.PlayKeyboardClickSound();
+            AudioManager.PlayKeyboardClickSound();
         }
     }
 
@@ -66,14 +62,14 @@ public class KeyboardHandler : MonoBehaviour
         {
             capsLock = false;
         }
-        ui.PlayKeyboardClickSound();
+        AudioManager.PlayKeyboardClickSound();
     }
 
     public void OnDeletePressed()
     {
         message = message.Substring(0, message.Length - 1);
         textField.text = message;
-        ui.PlayKeyboardClickSound();
+        AudioManager.PlayKeyboardClickSound();
     }
 
     public void OnCapsLockPressed()
@@ -84,19 +80,19 @@ public class KeyboardHandler : MonoBehaviour
         {
             key.Shift();
         }
-        ui.PlayKeyboardClickSound();
+        AudioManager.PlayKeyboardClickSound();
     }
     public void OnSpacePressed()
     {
         message += " ";
         textField.text = message;
-        ui.PlayKeyboardClickSound();
+        AudioManager.PlayKeyboardClickSound();
     }
     public void OnEnterPressed()
     {
         message = "";
         raceUIHandler.ShowKeyboard(false);
-        ui.PlayKeyboardClickSound();
+        AudioManager.PlayKeyboardClickSound();
     }
 
     void InitializeKeyboard()
