@@ -509,11 +509,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1804967556216370961, guid: 83c802c94879c8a4f9a73b5648c095a7, type: 3}
   m_PrefabInstance: {fileID: 528943625712990249}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &2307306974617101047 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2833357991368006366, guid: 83c802c94879c8a4f9a73b5648c095a7, type: 3}
-  m_PrefabInstance: {fileID: 528943625712990249}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2949644602852369899 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3438517349626256834, guid: 83c802c94879c8a4f9a73b5648c095a7, type: 3}
@@ -558,6 +553,11 @@ Transform:
 --- !u!4 &6335124871892390914 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5818032712903502891, guid: 83c802c94879c8a4f9a73b5648c095a7, type: 3}
+  m_PrefabInstance: {fileID: 528943625712990249}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8987440613366049636 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8930324640590353229, guid: 83c802c94879c8a4f9a73b5648c095a7, type: 3}
   m_PrefabInstance: {fileID: 528943625712990249}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &541238160420683718
@@ -726,7 +726,7 @@ PrefabInstance:
     - target: {fileID: 7361352681203988417, guid: 78fb5329af8e73c4486def0edd8de06f, type: 3}
       propertyPath: chairPosition
       value: 
-      objectReference: {fileID: 2307306974617101047}
+      objectReference: {fileID: 8987440613366049636}
     - target: {fileID: 7361352681203988417, guid: 78fb5329af8e73c4486def0edd8de06f, type: 3}
       propertyPath: leftController
       value: 

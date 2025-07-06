@@ -122,6 +122,7 @@ public class Accelerator : MonoBehaviour
                     headBox.material = activatedHeadMaterial;
                     handBox.material = activatedHandMaterial;
                     line.material = activatedLineMaterial;
+                    AudioManager.PlayAcceleratorSound();
                     player.AddBoost();
                 }
                 else
@@ -163,6 +164,7 @@ public class Accelerator : MonoBehaviour
                 {
                     headBoxState = AcceleratorComponentState.activated;
                     handBoxState = AcceleratorComponentState.activated;
+                    AudioManager.PlayAcceleratorSound();
                     player.AddBoost();
                 }
                 else
