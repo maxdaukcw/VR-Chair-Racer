@@ -24,6 +24,9 @@ public class KeyboardHandler : MonoBehaviour
     // Text Field Logic
     public TextMeshProUGUI textField;
     public RaceUIHandler raceUIHandler;
+    public MainMenuManager mainMenuManager;
+    public enum KeyboardType {none, highScore, enterIP}
+    public KeyboardType type = KeyboardType.highScore;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -90,8 +93,21 @@ public class KeyboardHandler : MonoBehaviour
     }
     public void OnEnterPressed()
     {
-        message = "";
-        raceUIHandler.ShowKeyboard(false);
+        switch (type)
+        {
+            case KeyboardType.none:
+                message = "";
+                break;
+            case KeyboardType.highScore:
+                message = "";
+                raceUIHandler.ShowKeyboard(false);
+                break;
+            case KeyboardType.enterIP:
+                mainMenuManager.TryManualConnectionMP(message);
+                break;
+            default:
+                break;
+        }
         AudioManager.PlayKeyboardClickSound();
     }
 

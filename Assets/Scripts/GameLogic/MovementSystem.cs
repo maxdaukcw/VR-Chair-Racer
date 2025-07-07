@@ -495,7 +495,7 @@ public class MovementSystem : MonoBehaviour
 
     public void WriteHigscoreEntry(string name,bool valid = true, bool isMP = false)
     {
-        if (!isMP)
+        if (!isMP || NetworkServer.connections.Count <= 1)
         {
             if (valid)
             {

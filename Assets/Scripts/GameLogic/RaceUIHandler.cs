@@ -2,6 +2,9 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Mirror;
+using System.Net.Sockets;
+using System.Net;
 
 public class RaceUIHandler : MonoBehaviour
 {
@@ -14,7 +17,8 @@ public class RaceUIHandler : MonoBehaviour
     public GameObject roundCounter;
     public TextMeshProUGUI roundCounterText;
     public GameObject pauseScreen;
-    public GameObject mpPauseConnectText;
+    public GameObject mpPauseConnectMessage;
+    public TextMeshProUGUI ipAdressText;
     public GameObject waitingForOpponentScreen;
     float wrongDirectionTimer;
     bool showWrongDirection;
@@ -110,7 +114,18 @@ public class RaceUIHandler : MonoBehaviour
             wrongDirectionText.SetActive(false);
         }
         pauseScreen.SetActive(state);
-        mpPauseConnectText.SetActive(isMPConnect);
+        mpPauseConnectMessage.SetActive(isMPConnect);
+        ipAdressText.gameObject.SetActive(isMPConnect);
+        if (isMPConnect)
+        {
+            /*NetworkManager networkManager = GameObject.FindFirstObjectByType<NetworkManager>();
+            ipAdressText.text = "IP: " + networkManager.networkAddress;*/
+            if (NetworkServer.active)
+            {
+                string ip = GetLocalIPAddress();
+                ipAdressText.text = "IP: " + ip;
+            }
+        }
         raycast.SetActive(state);
     }
 
@@ -166,5 +181,16 @@ public class RaceUIHandler : MonoBehaviour
         leftEye.gameObject.SetActive(!state);
         rightEye.gameObject.SetActive(!state);
         blackScreen.gameObject.SetActive(state);
+    }
+
+    string GetLocalIPAddress()
+    {
+        var host = Dns.GetHostEntry(Dns.GetHostName());
+        foreach (var ip in host.AddressList)
+        {
+            if (ip.AddressFamily == AddressFamily.InterNetwork)
+                return ip.ToString();
+        }
+        return "No local IPv4 address found.";
     }
 }

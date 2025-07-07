@@ -3,9 +3,14 @@ using Mirror.Discovery;
 using Mirror;
 using kcp2k;
 using static NetworkMessages;
+using TMPro;
 
 public class Matchmaker : MonoBehaviour
 {
+    // GameObjects
+    public TextMeshProUGUI lobbyMessageText;
+
+    // Connection Logic
     public NetworkDiscovery discovery;
     public NetworkManager networkManager;
     bool isSearchingForConnections = false;
@@ -17,8 +22,8 @@ public class Matchmaker : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        ushort port = (ushort)Random.Range(10000, 60000);
-        networkManager.GetComponent<KcpTransport>().Port = port;
+        /*ushort port = (ushort)Random.Range(10000, 60000);
+        networkManager.GetComponent<KcpTransport>().Port = port;*/
 
         // Register all Message Types
         NetworkServer.RegisterHandler<StartRequest>(OnStartRequest);
@@ -44,14 +49,14 @@ public class Matchmaker : MonoBehaviour
             }
             else
             {
-                if (!isServer)
-                {
+                discovery.StopDiscovery();
+                isSearchingForConnections = false;
+                lobbyMessageText.text = "No match found.\nYou can host your own or try to connect manually";
+                    /*
                     isServer = true;
-                    discovery.StopDiscovery();
                     networkManager.StartHost();
                     discovery.AdvertiseServer();
-                    Debug.Log("Switched to Host Mode");
-                }
+                    Debug.Log("Switched to Host Mode");*/
             }
         }
     }
@@ -119,5 +124,19 @@ public class Matchmaker : MonoBehaviour
         discovery.StopDiscovery();
         networkManager.StopClient();
         networkManager.StopHost();
+    }
+
+    public void StartHost()
+    {
+        isServer = true;
+        networkManager.StartHost();
+        discovery.AdvertiseServer();
+        Debug.Log("Started in Host Mode");
+    }
+
+    public void TryConnectingViaIP(string ip)
+    {
+        networkManager.networkAddress = ip;
+        networkManager.StartClient();
     }
 }

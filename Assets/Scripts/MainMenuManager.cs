@@ -11,6 +11,8 @@ public class MainMenuManager : MonoBehaviour
     public GameObject mainMenuView;
     public GameObject highscoreView;
     public GameObject multiplayerView;
+    public GameObject enterIPView;
+    public GameObject keyBoard;
 
     // Higscore Logic
     public FileHandler fileHandler;
@@ -120,6 +122,27 @@ public class MainMenuManager : MonoBehaviour
         Debug.Log("StartMultiplayer(" + state + ")"); 
         mainMenuView.SetActive(!state);
         multiplayerView.SetActive(state);
+        enterIPView.SetActive(false);
+        keyBoard.SetActive(false);
         matchmaker.StartDiscovery(state);
+    }
+
+    public void OnHostNewMPButtonPressed()
+    {
+        AudioManager.PlayButtonClickSound();
+        matchmaker.StartHost();
+    }
+
+    public void OnManualMPButtonPressed(bool state)
+    {
+        AudioManager.PlayButtonClickSound();
+        multiplayerView.SetActive(!state);
+        enterIPView.SetActive(state);
+        keyBoard.SetActive(state);
+    }
+
+    public void TryManualConnectionMP(string ip)
+    {
+        matchmaker.TryConnectingViaIP(ip);
     }
 }
