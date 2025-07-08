@@ -122,7 +122,7 @@ public class RaceUIHandler : MonoBehaviour
             ipAdressText.text = "IP: " + networkManager.networkAddress;*/
             if (NetworkServer.active)
             {
-                string ip = GetLocalIPAddress();
+                string ip = NetworkMessages.GetLocalIPAddress();
                 ipAdressText.text = "IP: " + ip;
             }
         }
@@ -181,16 +181,5 @@ public class RaceUIHandler : MonoBehaviour
         leftEye.gameObject.SetActive(!state);
         rightEye.gameObject.SetActive(!state);
         blackScreen.gameObject.SetActive(state);
-    }
-
-    string GetLocalIPAddress()
-    {
-        var host = Dns.GetHostEntry(Dns.GetHostName());
-        foreach (var ip in host.AddressList)
-        {
-            if (ip.AddressFamily == AddressFamily.InterNetwork)
-                return ip.ToString();
-        }
-        return "No local IPv4 address found.";
     }
 }

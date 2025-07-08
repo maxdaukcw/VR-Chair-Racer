@@ -1,4 +1,6 @@
 using Mirror;
+using System.Net.Sockets;
+using System.Net;
 using UnityEngine;
 
 public static class NetworkMessages
@@ -189,5 +191,16 @@ public static class NetworkMessages
     public static void OnAcceleratorStateOrder(AcceleratorStateOrder order)
     {
         acceleratorSync.OnAcceleratorOrder(order);
+    }
+
+    public static string GetLocalIPAddress()
+    {
+        var host = Dns.GetHostEntry(Dns.GetHostName());
+        foreach (var ip in host.AddressList)
+        {
+            if (ip.AddressFamily == AddressFamily.InterNetwork)
+                return ip.ToString();
+        }
+        return "No local IPv4 address found.";
     }
 }

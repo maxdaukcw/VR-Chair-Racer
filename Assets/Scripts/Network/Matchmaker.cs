@@ -129,6 +129,7 @@ public class Matchmaker : MonoBehaviour
     public void StartHost()
     {
         isServer = true;
+        networkManager.networkAddress = NetworkMessages.GetLocalIPAddress();
         networkManager.StartHost();
         discovery.AdvertiseServer();
         Debug.Log("Started in Host Mode");
