@@ -536,8 +536,7 @@ public class MovementSystem : MonoBehaviour
     }
     public void Reposition(Transform newPosition)
     {
-        this.transform.position = newPosition.position;
-        Debug.LogError("Movement System Repositioned");
+        chairRigidBody.MovePosition(newPosition.position);
     }
 
     public void OnMPPauseOrder(PauseOrder message)

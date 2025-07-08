@@ -24,18 +24,11 @@ public class MultiplayerMovement : NetworkBehaviour
         if (isLocalPlayer)
         {
             // Set Up Movement System
-            GameObject[] mpStartPositions = GameObject.FindGameObjectsWithTag("MPStartPosition");
-            if (isHost)
-            {
-                startPosition = mpStartPositions[0].transform;
-            }
-            else
-            {
-                startPosition = mpStartPositions[1].transform;
-            }
+            startPosition = this.transform;
             movementSystem.Reposition(startPosition);
             parent = movementSystem.transform;
             this.transform.SetParent(parent);
+            this.transform.SetLocalPositionAndRotation(new(0, 0, 0), Quaternion.Euler(0, 0, 0));
             movementSystem.capsuleCollider = this.transform;
             for(int i = 0; i < movementSystem.rayOrigins.Length; i++)
             {
