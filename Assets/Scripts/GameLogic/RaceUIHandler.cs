@@ -175,7 +175,7 @@ public class RaceUIHandler : MonoBehaviour
         roundCounter.SetActive(true);
     }
 
-    void ActivateBlackScreen(bool state = true)
+    public void ActivateBlackScreen(bool state = true)
     {
         centerEye.gameObject.SetActive(!state);
         leftEye.gameObject.SetActive(!state);

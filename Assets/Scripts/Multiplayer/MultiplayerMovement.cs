@@ -34,6 +34,7 @@ public class MultiplayerMovement : NetworkBehaviour
             {
                 movementSystem.rayOrigins[i] = this.transform.GetChild(i);
             }
+            movementSystem.uIHandler.ActivateBlackScreen(false);
 
             // Activate ConnectionListener
             GameObject.FindFirstObjectByType<ConnectionListener>().isListening = true;
