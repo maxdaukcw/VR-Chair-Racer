@@ -12046,6 +12046,10 @@ PrefabInstance:
       value: Chair
       objectReference: {fileID: 0}
     - target: {fileID: 6079111207707169489, guid: 6f800412044e9934fb368182cece3351, type: 3}
+      propertyPath: animateBackRest
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6079111207707169489, guid: 6f800412044e9934fb368182cece3351, type: 3}
       propertyPath: animateDirectionViaReCenterTool
       value: 1
       objectReference: {fileID: 0}

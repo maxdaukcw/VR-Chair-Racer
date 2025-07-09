@@ -5,20 +5,15 @@ using static NetworkMessages;
 public class MultiplayerMovement : NetworkBehaviour
 {
     // Components
-    NetworkManager networkManager;
-    Matchmaker matchmaker;
-    bool isHost;
     Transform parent;
     MovementSystem movementSystem;
     Transform startPosition;
+    public ChairAnimator chairAnimator;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // Find Network Manager, Matchmaker and MovementSystem
-        networkManager = GameObject.FindFirstObjectByType<NetworkManager>();
-        matchmaker = GameObject.FindFirstObjectByType<Matchmaker>();
-        isHost = matchmaker.IsServer();
+        // Find MovementSystem
         movementSystem = GameObject.FindFirstObjectByType<MovementSystem>();
 
         if (isLocalPlayer)
@@ -35,6 +30,9 @@ public class MultiplayerMovement : NetworkBehaviour
                 movementSystem.rayOrigins[i] = this.transform.GetChild(i);
             }
             movementSystem.uIHandler.ActivateBlackScreen(false);
+
+            // Activate Chair Animator
+            chairAnimator.enabled = true;
 
             // Activate ConnectionListener
             GameObject.FindFirstObjectByType<ConnectionListener>().isListening = true;

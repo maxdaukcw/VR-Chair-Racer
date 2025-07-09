@@ -5,12 +5,14 @@ public class ChairAnimator : MonoBehaviour
     // Game Objects
     public Transform legsAnchor;
     public Transform[] wheels;
+    public Transform backRestAnchor;
     MovementSystem movementSystem;
     ReCenterTool reCenterTool;
 
     // Logic
     public bool animateDirectionViaReCenterTool = false;
     public bool animateWheels = false;
+    public bool animateBackRest = false;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -39,6 +41,12 @@ public class ChairAnimator : MonoBehaviour
             {
                 wheel.rotation = Quaternion.Euler(wheel.eulerAngles.x, this.transform.eulerAngles.y + 90f, wheel.eulerAngles.z);
             }
+        }
+
+        // Animate Backrest
+        if (animateBackRest)
+        {
+            backRestAnchor.rotation = Quaternion.Euler(reCenterTool.GetChairTrackerEuler().x, backRestAnchor.eulerAngles.y, backRestAnchor.eulerAngles.z);
         }
     }
 }

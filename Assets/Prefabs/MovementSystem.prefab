@@ -19132,6 +19132,10 @@ PrefabInstance:
       propertyPath: movementSystem
       value: 
       objectReference: {fileID: 4472409453952189690}
+    - target: {fileID: 6079111207707169489, guid: 6f800412044e9934fb368182cece3351, type: 3}
+      propertyPath: animateBackRest
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7566299694252208911, guid: 6f800412044e9934fb368182cece3351, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

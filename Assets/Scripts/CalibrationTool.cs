@@ -108,6 +108,7 @@ public class CalibrationTool : MonoBehaviour
     {
         reCenterTool.CalibrationReCenter();
         chairAnimator.animateDirectionViaReCenterTool = true;
+        chairAnimator.animateBackRest = true;
         reCenterText.SetActive(false);
         leanForwardText.SetActive(true);
         leanBackwardText.SetActive(false);

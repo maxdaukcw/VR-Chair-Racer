@@ -196,7 +196,7 @@ public class MovementSystem : MonoBehaviour
                 {
                     speed = Mathf.Clamp(speed - speedStep, targetSpeed, speed);
                 }
-            }Debug.LogError(speed+" "+backRestRotation);
+            }
 
             // Include Boost in Speed
             if (boost)
