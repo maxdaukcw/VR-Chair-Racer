@@ -163,6 +163,34 @@ public class ReCenterTool : MonoBehaviour
         return chairTracker.eulerAngles;
     }
 
+    public Vector3 GetRealativeChairTrackerEuler()
+    {
+        Quaternion relativeRotation = Quaternion.Inverse(chairPosition.rotation) * chairTracker.rotation;
+
+        // Convert the relative rotation to Euler angles
+        Vector3 relativeEuler = relativeRotation.eulerAngles;
+        return relativeEuler;
+    }
+    public float GetSignedRelativeXRotation()
+    {
+        // Transform the forward vector of myObject into the local space of target
+        Vector3 localForward = chairPosition.InverseTransformDirection(chairTracker.forward);
+
+        // Project that vector onto the YZ plane (to isolate rotation around X)
+        Vector3 projectedForward = Vector3.ProjectOnPlane(localForward, Vector3.up);
+
+        // Reference forward direction (in target's local space)
+        Vector3 referenceForward = Vector3.forward;
+
+        // Calculate the signed angle around the X axis
+        float signedAngleX = Vector3.SignedAngle(referenceForward, projectedForward, Vector3.right);
+        //projectedForward = Vector3.ProjectOnPlane(localForward, Vector3.up);  // for Y
+        //float signedAngleY = Vector3.SignedAngle(referenceForward, projectedForward, Vector3.up);
+        //projectedForward = Vector3.ProjectOnPlane(localForward, Vector3.up);  // for Y
+        //float signedAngleZ = Vector3.SignedAngle(referenceForward, projectedForward, Vector3.up);
+        //float signedAngleX = Vector3.SignedAngle(chairPosition.forward, chairTracker.forward, Vector3.forward);
+        return signedAngleX;
+    }
     void UpdateUI()
     {
         ui.UpdateUIRotationImmediately();

@@ -16546,7 +16546,7 @@ MonoBehaviour:
   - {fileID: 5479348014537920808}
   fileHandler: {fileID: 0}
   minSpeed: 5
-  maxSpeed: 20
+  maxSpeed: 30
   speedStep: 0.5
   forwardPosition: 360
   backwardPosition: 340

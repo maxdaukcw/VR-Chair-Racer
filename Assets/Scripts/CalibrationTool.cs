@@ -63,7 +63,7 @@ public class CalibrationTool : MonoBehaviour
                     leanBackwardText.SetActive(true);
 
                     // Save forward position
-                    value = chairTracker.eulerAngles.x;
+                    value = reCenterTool.GetRealativeChairTrackerEuler().x;
                     if (value < 180f)
                     {
                         value += 360f;
@@ -77,7 +77,7 @@ public class CalibrationTool : MonoBehaviour
                     break;
                 case 2:
                     // Save backward position
-                    value = chairTracker.eulerAngles.x;
+                    value = reCenterTool.GetRealativeChairTrackerEuler().x;
                     backwardValue = value;
                     fileHandler.SaveBackrestData(forwadValue, backwardValue);
 

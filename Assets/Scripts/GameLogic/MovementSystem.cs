@@ -177,7 +177,7 @@ public class MovementSystem : MonoBehaviour
             // Physics
 
             // Get speed
-            float backRestRotation = chairTracker.eulerAngles.x - trackingOrigin.transform.eulerAngles.x;
+            float backRestRotation = reCenterTool.GetRealativeChairTrackerEuler().x;
             if (backRestRotation < 180f)
             {
                 backRestRotation += 360f;
@@ -196,7 +196,7 @@ public class MovementSystem : MonoBehaviour
                 {
                     speed = Mathf.Clamp(speed - speedStep, targetSpeed, speed);
                 }
-            }
+            }Debug.LogError(speed+" "+backRestRotation);
 
             // Include Boost in Speed
             if (boost)
