@@ -190,6 +190,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 2288387899266634628, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2949644602852369899, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0

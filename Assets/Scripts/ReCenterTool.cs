@@ -158,6 +158,11 @@ public class ReCenterTool : MonoBehaviour
         return chairTracker.forward;
     }
 
+    public Vector3 GetChairTrackerEuler()
+    {
+        return chairTracker.eulerAngles;
+    }
+
     void UpdateUI()
     {
         ui.UpdateUIRotationImmediately();

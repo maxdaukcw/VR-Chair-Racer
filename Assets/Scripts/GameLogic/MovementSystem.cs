@@ -43,6 +43,8 @@ public class MovementSystem : MonoBehaviour
     float rayLength = 0.5f;
     float rotationStep = 0.125f;
     float rotationStepY = 0.005f;
+    Quaternion helperRotation = Quaternion.Euler(-90f, 180f, 0f);
+    Quaternion targetRotation;
 
     // Round and Checkpoint Logic
     public Collider[] checkpoints;
@@ -65,6 +67,7 @@ public class MovementSystem : MonoBehaviour
     // Wind Audio Handling
     AudioSource audioSource;
     public float maxVolume = 1f;
+
     // MP Logic
     public bool isMPMatch = false;
     GameObject networkManager;
@@ -160,6 +163,12 @@ public class MovementSystem : MonoBehaviour
                 return;
             }
         }
+
+        // Get direction
+        Vector3 direction = reCenterTool.GetChairTrackerForward();
+        direction.y = 0f;
+        direction.Normalize();
+
         // Regular Movement Logic
         if (isMoving)
         {
@@ -200,21 +209,15 @@ public class MovementSystem : MonoBehaviour
             float audioVolume = Mathf.Clamp01(speed / maxSpeed) * maxVolume;
             audioSource.volume = audioVolume;
 
-            // Get direction
-            Vector3 direction = reCenterTool.GetChairTrackerForward();
-            direction.y = 0f;
-            direction.Normalize();
             //lastFixedUpdateDirection = direction;
-            Vector3 movement = drag * speed * direction;
 
             // Move
+            Vector3 movement = drag * speed * direction;
             chairRigidBody.linearVelocity = new(movement.x, chairRigidBody.linearVelocity.y, movement.z);
 
             // Finding normal to floor
             Vector3 averageNormal = FindAverageNormal();
-            Quaternion targetRotation;
-            Quaternion helperRotation = new Quaternion();
-            helperRotation.eulerAngles = new(-90f, 180f, 0f);
+            
 
             // Rotation step for tracking space
             targetRotation = Quaternion.LookRotation(averageNormal, Vector3.forward);
@@ -296,13 +299,13 @@ public class MovementSystem : MonoBehaviour
                 }
             }
             // TODO: implement proper rotation via ReCenterTool
-            this.transform.eulerAngles = actualRotationEulerAngles;
-
-            // Rotating capsule collider to floor
-            targetRotation = Quaternion.LookRotation(averageNormal, direction);
-            targetRotation = targetRotation * helperRotation;
-            capsuleCollider.rotation = targetRotation;
+            this.transform.eulerAngles = actualRotationEulerAngles; 
         }
+
+        // Rotating capsule collider to floor
+        targetRotation = Quaternion.LookRotation(FindAverageNormal(), direction);
+        targetRotation = targetRotation * helperRotation;
+        capsuleCollider.rotation = targetRotation;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -577,5 +580,10 @@ public class MovementSystem : MonoBehaviour
     {
         SceneManager.LoadScene(1);
         Destroy(networkManager);
+    }
+
+    public bool IsMoving()
+    {
+        return isMoving;
     }
 }

@@ -30,11 +30,15 @@ public class CalibrationTool : MonoBehaviour
     float forwadValue;
     float backwardValue;
 
+    // Chair
+    ChairAnimator chairAnimator;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         // Debug
         debugText.gameObject.SetActive(showDebugText);
+        chairAnimator = GameObject.FindFirstObjectByType<ChairAnimator>();
     }
 
     // Update is called once per frame
@@ -103,6 +107,7 @@ public class CalibrationTool : MonoBehaviour
     void DoCalibrationReCenter()
     {
         reCenterTool.CalibrationReCenter();
+        chairAnimator.animateDirectionViaReCenterTool = true;
         reCenterText.SetActive(false);
         leanForwardText.SetActive(true);
         leanBackwardText.SetActive(false);
