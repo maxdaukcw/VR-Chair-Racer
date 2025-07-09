@@ -15450,8 +15450,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 7067154536220547482}
         m_TargetAssemblyTypeName: RaceUIHandler, Assembly-CSharp
-        m_MethodName: ShowKeyboard
-        m_Mode: 6
+        m_MethodName: OnTextFieldClicked
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -18519,7 +18519,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 4472409453952189690}
         m_TargetAssemblyTypeName: MovementSystem, Assembly-CSharp
-        m_MethodName: ReturnToMainMenu
+        m_MethodName: OnMPSkipButtonPressed
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

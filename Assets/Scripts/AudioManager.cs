@@ -3,7 +3,7 @@ using UnityEngine;
 public static class AudioManager
 {
     // Audio Logic
-    static AudioClip[] audioClips; // 0: default, 1: UIButton, 2: KeyboardKey, 3:ControllerButton, 4:Accelerator
+    static AudioClip[] audioClips; // 0: default, 1: UIButton, 2: KeyboardKey, 3:ControllerButton, 4:Accelerator, 5:Respawn
     static AudioSource audioSource;
     static bool isAudioSourceSet = false;
 
@@ -48,5 +48,10 @@ public static class AudioManager
     public static void PlayAcceleratorSound()
     {
         SelectAndPlayAudioClip(4);
+    }
+
+    public static void PlayRespawnSound()
+    {
+        SelectAndPlayAudioClip(5);
     }
 }

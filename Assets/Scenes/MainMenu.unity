@@ -3070,8 +3070,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1911560666}
         m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
-        m_MethodName: StartMultiplayer
-        m_Mode: 6
+        m_MethodName: OnLeaveMPButtonPressed
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -17884,8 +17884,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1911560666}
         m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
-        m_MethodName: StartMultiplayer
-        m_Mode: 6
+        m_MethodName: OnLeaveMPButtonPressed
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

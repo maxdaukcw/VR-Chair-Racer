@@ -5394,10 +5394,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioClips:
   - {fileID: 8300000, guid: 4e213a867c741e04d90d88ba52aa9e69, type: 3}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 3c849b401c94a58478750f82bb493fea, type: 3}
+  - {fileID: 8300000, guid: 0d8c6e9034f70764ba9c0528429f2f43, type: 3}
+  - {fileID: 8300000, guid: 876940a24ab83cb4b8e5b8b9d46e0551, type: 3}
+  - {fileID: 8300000, guid: bf07a010f973fcd438ca7df14163e2ff, type: 3}
+  - {fileID: 8300000, guid: acbcb75601b0082458fda8807f67c813, type: 3}
 --- !u!82 &719357130
 AudioSource:
   m_ObjectHideFlags: 0
@@ -8169,7 +8170,7 @@ AudioSource:
   m_audioClip: {fileID: 8300000, guid: bec1cfb465efc7a41bd5ccbac5b6f2a2, type: 3}
   m_Resource: {fileID: 8300000, guid: bec1cfb465efc7a41bd5ccbac5b6f2a2, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.8
+  m_Volume: 0.7
   m_Pitch: 1
   Loop: 1
   Mute: 0

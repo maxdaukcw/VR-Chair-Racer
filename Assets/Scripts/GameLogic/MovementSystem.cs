@@ -148,6 +148,7 @@ public class MovementSystem : MonoBehaviour
             Transform lastCheckPoint = FindLastCheckpointPosition();
             this.transform.position = lastCheckPoint.position;
             reCenterTool.RePosition(lastCheckPoint.position, lastCheckPoint.eulerAngles.y);
+            AudioManager.PlayRespawnSound();
         }
         if (isRespawning)
         {
@@ -585,5 +586,11 @@ public class MovementSystem : MonoBehaviour
     public bool IsMoving()
     {
         return isMoving;
+    }
+
+    public void OnMPSkipButtonPressed()
+    {
+        AudioManager.PlayButtonClickSound();
+        ReturnToMainMenu();
     }
 }

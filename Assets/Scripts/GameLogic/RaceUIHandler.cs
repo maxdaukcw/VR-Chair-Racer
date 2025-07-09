@@ -142,6 +142,7 @@ public class RaceUIHandler : MonoBehaviour
     {
         highscoreKeyboard.SetActive(state);
     }
+
     public void OnHigscoreAccept(bool valid)
     {
         valid = valid && isNotSample && nameField.text != "";
@@ -152,6 +153,13 @@ public class RaceUIHandler : MonoBehaviour
             highscoreInputUI.SetActive(false);
             waitingForOpponentScreen.SetActive(true);
         }
+        AudioManager.PlayButtonClickSound();
+    }
+
+    public void OnTextFieldClicked()
+    {
+        AudioManager.PlayButtonClickSound();
+        ShowKeyboard(true);
     }
 
     public void ShowWrongDirectionText()

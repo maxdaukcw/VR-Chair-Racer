@@ -3073,6 +3073,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7297165068190556595, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: isNotSample
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7956098964325319385, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8596553776601281136, guid: 3be4208d1567340469abd4d779fa7570, type: 3}
       propertyPath: m_IsActive
       value: 1

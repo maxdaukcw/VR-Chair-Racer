@@ -141,6 +141,12 @@ public class MainMenuManager : MonoBehaviour
         keyBoard.SetActive(state);
     }
 
+    public void OnLeaveMPButtonPressed()
+    {
+        AudioManager.PlayButtonClickSound();
+        StartMultiplayer(false);
+    }
+
     public void TryManualConnectionMP(string ip)
     {
         matchmaker.TryConnectingViaIP(ip);
