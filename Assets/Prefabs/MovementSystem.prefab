@@ -16550,7 +16550,7 @@ MonoBehaviour:
   speedStep: 0.5
   forwardPosition: 360
   backwardPosition: 340
-  boostValue: 25
+  boostValue: 10
   checkpoints:
   - {fileID: 0}
   - {fileID: 0}
