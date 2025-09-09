@@ -1285,9 +1285,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   firstRowKeys: 1234567890
-  secondRowKeys: qwertyuiop
+  secondRowKeys: qwertzuiop
   thirdRowKeys: asdfghjkl
-  fourthRowKeys: yzcvbnm
+  fourthRowKeys: yxcvbnm
   firstRowContainer: {fileID: 670714159552707781}
   secondRowContainer: {fileID: 5840231150096556090}
   thirdRowContainer: {fileID: 2629163016129344252}
@@ -1295,6 +1295,8 @@ MonoBehaviour:
   keyPrefab: {fileID: 8905961253755038535, guid: ce2ac4a6e9e854741a3282f661fdf497, type: 3}
   textField: {fileID: 0}
   raceUIHandler: {fileID: 0}
+  mainMenuManager: {fileID: 0}
+  type: 1
 --- !u!1 &6805553746272293590
 GameObject:
   m_ObjectHideFlags: 0
